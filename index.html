@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>SP-404 MK2 입문 가이드</title>
+<meta name="claude:search" content="Roland SP-404 MK2 샘플러 한국어 매뉴얼. 기능 이름이나 단축키를 검색하면 누를 버튼, 순서, 매뉴얼 쪽수가 나오고 노트에 담아 메모할 수 있다. 눌러 보는 기기 그림, 4주 커리큘럼, 12개 장르 드럼 패턴 시퀀서도 있다. 주황과 차콜색의 인터랙티브 가이드, 치트 시트, 단축키 사전.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a1e);--ink:light-dark(#1d1c20,#f3f0ee);--sub:light-dark(#57535a,#b9b3b8);--line:light-dark(#dcd8d6,#403d44);--hot:light-dark(#ff5f24,#d94a14);--panel:light-dark(#f3f1f0,#28262c);--link:light-dark(#b93600,#ff9a70);--char:#232227;--teal:#2fd6c5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400}
+h1{font-size:clamp(38px,6vw,52px);line-height:1.08}h2{font-size:clamp(32px,4.6vw,44px)}h3{font-size:21px}h4{font-size:17px;margin:0}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto;display:grid;gap:26px}.in>*{min-width:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+kbd{font:500 .86em "IBM Plex Sans KR",sans-serif;background:light-dark(#232227,#4b4852);color:#fff;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.sub{color:var(--sub)}
+/* hero */
+.hero{background:var(--hot);color:#17120f}.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero .txt{display:grid;gap:18px}.hero p{font-size:17px}
+.dev{background:#2a292e;color:#f4f1ef;border-radius:20px;padding:clamp(12px,2vw,22px);display:grid;gap:12px;box-shadow:inset 0 2px 0 #55525b,inset 0 -6px 0 #151418,14px 16px 0 #0003}
+.face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:10px}.fxc{display:grid;gap:6px}.fxc button{min-height:44px;border:0;border-radius:6px;background:#e9e5e2;color:#1d1c20;font-size:13px;line-height:1.15;padding:3px;box-shadow:0 3px 0 #141317;letter-spacing:-.03em}.lcd a{color:#fff}#pads{grid-template-columns:repeat(5,minmax(0,1fr))}.pad.side{background:#3b3941;align-content:center;justify-items:center;text-align:center}
+.lcd{background:#0b1413;color:#a9fff3;border-radius:8px;padding:12px 14px;height:138px;overflow:auto;border:3px solid #131216}
+.lcd b{display:block;font-size:17px;color:#fff}.lcd span{font-size:14px;line-height:1.45;display:block}
+.knob{border:0;background:none;padding:0;font-size:13px;display:grid;justify-items:center;gap:4px;min-height:44px;align-content:center}
+.knob i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#6b6871,#1b1a1e 70%);border:2px solid #111;position:relative}
+.knob i::after{content:"";position:absolute;left:19px;top:3px;width:3px;height:14px;background:#fff;border-radius:2px;transform-origin:50% 17px;transform:rotate(-40deg)}
+.ctl{display:grid;grid-template-columns:repeat(4,1fr)}
+.rowb{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.rowb button{min-height:44px;border:0;border-radius:6px;background:#4a4850;color:#fff;font-size:13px;line-height:1.15;padding:3px;box-shadow:0 3px 0 #141317;overflow-wrap:anywhere;word-break:normal}
+.rowb button.on{background:var(--teal);color:#06201d}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad{border:0;border-radius:9px;background:#5a5761;color:#fff;min-height:62px;padding:6px 4px;font-size:13px;line-height:1.2;box-shadow:inset 0 2px 0 #7d7986,0 4px 0 #131216;display:grid;align-content:space-between;justify-items:start;text-align:start;touch-action:manipulation}
+.pad b{font-weight:500;opacity:.85}.pad.hit{background:#ff8c5c;color:#1d1c20}
+.shift .dev [data-p]{background:#17635c}
+/* nav */
+nav{background:var(--char);color:#fff;position:relative;z-index:5}nav div{display:flex;gap:4px;overflow-x:auto;max-width:1212px;margin:auto;padding:6px 16px}nav a{color:#fff;text-decoration:none;padding:9px 14px;flex:none;border-radius:6px}nav a:hover{background:#45434b}
+@media(min-width:900px){nav{position:sticky;top:0}}
+/* search */
+.find{background:light-dark(#2fd6c5,#0c5750);color:light-dark(#06201d,#eafffb)}.find .in{gap:18px}
+.sbox{display:flex;gap:8px}.sbox input{flex:1;min-height:58px;border:3px solid light-dark(#06201d,#eafffb);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 16px;font-size:18px}.sbox input::-webkit-search-cancel-button{display:none}.sbox button{min-width:76px;border:0;border-radius:12px;background:var(--char);color:#fff}
+.scroll{overflow-x:auto}.cats{display:flex;gap:6px;padding:4px 0}.cats button,.tryq button{flex:none;min-height:44px;border:0;border-radius:8px;padding:6px 14px;background:light-dark(#06201d1c,#ffffff22)}.cats button.on{background:var(--char);color:#fff;font-weight:700}
+.tryq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hit1{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;display:grid;grid-template-columns:82px minmax(0,1fr);gap:4px 16px;align-content:start}
+.hit1>svg{width:82px;display:block}.hit1 h3{font-size:19px;line-height:1.3}.hit1 .en{font-size:14px;color:var(--sub)}.hit1 .ky{line-height:2;margin:2px 0}.hit1 p,.hit1 ol{font-size:15px}.hit1 ol{margin-top:6px}.hit1 .ft{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px}.hit1 .ft button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;padding:4px 14px}.hit1 .ft button.on{background:var(--hot);color:#17120f;border-color:transparent}
+.hit1 textarea{font:16px/1.5 "IBM Plex Sans KR",sans-serif;width:100%;min-height:76px;margin-top:10px;border:1px solid var(--sub);border-radius:8px;background:var(--panel);color:var(--ink);padding:10px}
+mark{background:#ffd0bb;color:#17120f;border-radius:3px}.more{min-height:48px;border:0;border-radius:10px;background:var(--char);color:#fff;padding:8px 22px;justify-self:start}
+.mp rect,.mp circle{fill:#67636e}.mp .bd{fill:#2a292e}.mp .sc{fill:#0b1413}.mp .hd{fill:#2fd6c5}.mp .pr{fill:#ff6a33}
+/* basics */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.5vw,48px)}.stackg{display:grid;gap:14px;align-content:start}
+.nest{background:var(--hot);color:#17120f;padding:16px;border-radius:14px;display:grid;gap:12px}
+.banks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.banks span{background:#17120f22;text-align:center;border-radius:5px;padding:5px 0;font-weight:700}.banks span:first-child{background:var(--char);color:#fff}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--char);padding:10px;border-radius:10px}.mini span{background:#5a5761;color:#fff;border-radius:5px;text-align:center;padding:8px 0;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.modes svg{width:100%;display:block;background:var(--panel);border-radius:8px;margin-bottom:10px}.modes p{font-size:15px}
+.flow{display:grid;grid-template-columns:1fr 26px 1.3fr 26px 1fr 26px 1fr;align-items:center;text-align:center}
+.flow>div{background:var(--char);color:#fff;border-radius:10px;padding:14px 10px;min-height:96px;display:grid;align-content:center;font-size:14px;line-height:1.4}.flow b{font-size:17px}
+.flow>i{font-style:normal;font-size:22px;color:var(--link)}.flow>.bus{background:none;color:inherit;padding:0;gap:6px}.bus span{background:var(--char);color:#fff;border-radius:8px;padding:8px}.bus span:nth-child(1){background:var(--hot);color:#17120f}.bus span:nth-child(2){background:var(--teal);color:#06201d}
+.back{border:3px solid var(--link);border-top:0;border-radius:0 0 14px 14px;padding:12px;text-align:center;margin:-12px 8% 0;font-size:15px}
+.keys{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3.5vw,48px)}.keys div{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px}.keys dt{line-height:1.9}.keys dd{margin:0;font-size:15px}
+/* weeks */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.road a{background:var(--hot);color:#17120f;text-decoration:none;padding:16px;display:grid;gap:4px;align-content:start}.road a:first-child{border-radius:14px 0 0 14px}.road a:last-child{border-radius:0 14px 14px 0}.road b{font-size:19px}.road span{font-size:14px;line-height:1.4}
+.week{border-top:4px solid var(--ink);padding-top:22px;display:grid;gap:24px}
+.week h3{font-size:28px}ol,ul{margin:0;padding-inline-start:1.3em}li{margin:.35em 0}
+.done{background:var(--hot);color:#17120f;padding:14px 18px;border-radius:10px;font-weight:500;max-width:none}
+.fig{background:var(--char);color:#fff;border-radius:14px;padding:16px;display:grid;gap:12px;font-size:14px;align-content:start}.fig svg{width:100%;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{min-height:44px;border:1px solid #77737e;border-radius:8px;background:none;padding:6px 14px;color:#fff}.btns button.on{background:var(--teal);color:#06201d;border-color:var(--teal);font-weight:700}
+.slices{display:flex;gap:3px;height:120px}.slices button{border:0;border-radius:5px;padding:0;position:relative;overflow:hidden}.slices button svg{position:absolute;inset:0;height:100%;width:100%}.slices button.hit{filter:brightness(1.45)}.slices small{position:absolute;left:4px;top:2px;font-size:13px;font-weight:700;color:#17120f;z-index:1}
+/* seq */
+.seqb{background:var(--char);color:#f4f1ef}.seqb .sub{color:#c2bcc3}.seqb kbd{background:#4b4852}.hero kbd{background:#232227}
+.gen{display:flex;flex-wrap:wrap;gap:8px}
+.gen button{min-height:44px;border:0;border-radius:8px;background:#45434b;color:#fff;padding:8px 14px}.gen button.on{background:#ff5f24;color:#17120f;font-weight:700}
+.info{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:20px 40px;align-items:start}.info h3{font-size:30px}.info p{font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.play{min-height:52px;min-width:120px;border:0;border-radius:10px;background:var(--teal);color:#06201d;font-weight:700;font-size:18px}
+.bar label{display:grid;grid-template-columns:auto 130px 48px;gap:10px;align-items:center}input[type=range]{accent-color:var(--teal);height:44px;width:100%}
+.ghostb{min-height:44px;border:1px solid #77737e;background:none;border-radius:8px;padding:6px 14px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.grid{display:grid;gap:6px}.r{display:grid;grid-template-columns:78px repeat(16,minmax(0,1fr));gap:4px}.r button{border:0;border-radius:4px;height:46px;padding:0;background:#3b3941}.r button:nth-child(8n+6),.r button:nth-child(8n+7),.r button:nth-child(8n+8),.r button:nth-child(8n+9){background:#4b4853}
+.r .nm{background:none!important;text-align:start;font-size:14px;color:#fff;border-radius:6px;padding-inline-start:6px}.r .nm.on{background:var(--teal)!important;color:#06201d;font-weight:700}
+.r button.X{background:#ff5f24!important}.r button.x{background:#ffa27e!important}.r button.o{background:#8d5f50!important}.r button.r2{background:repeating-linear-gradient(90deg,#ffa27e 0 38%,#3b3941 38% 50%)!important}
+.r .now{box-shadow:0 0 0 2px #fff}.r span{text-align:center;font-size:13px;color:#c2bcc3}
+.leg{font-size:14px;color:#c2bcc3}.pads.tr .pad{min-height:54px;font-size:16px}.pads.tr .X,.pads.tr .x,.pads.tr .o,.pads.tr .r2{background:#ff5f24;color:#17120f}.pads.tr .now{outline:2px solid #fff}
+/* tips */
+.fxl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}.fxl p{font-size:15px}
+.fix{display:grid}.fix div{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,6fr);gap:6px 24px}.fix b{line-height:1.45}
+.day{display:flex;gap:3px;border-radius:12px;overflow:hidden}.day div{background:var(--hot);color:#17120f;padding:14px;font-size:14px;line-height:1.45}.day b{display:block;font-size:17px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.chk label{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);cursor:pointer;padding:6px 0}.chk input{width:22px;height:22px;flex:none;accent-color:#ff5f24}
+.meter{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--hot);width:0}
+footer{background:var(--hot);color:#17120f;font-size:15px}footer a{color:inherit}footer ul{columns:2;column-gap:40px}
+@media(max-width:860px){.hits{grid-template-columns:minmax(0,1fr)}.hero .in,.info,.work{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.pads.tr{max-width:340px}}
+@media(max-width:640px){.two,.keys,.chk{grid-template-columns:minmax(0,1fr)}.road,.fxl{grid-template-columns:repeat(2,minmax(0,1fr))}.road a{border-radius:0!important}.fix div{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr);gap:4px}.flow>i{transform:rotate(90deg);justify-self:center}.back{margin:0;border:3px solid var(--link);border-radius:12px}.day{flex-direction:column}.day div{width:auto!important}.r{grid-template-columns:50px repeat(16,minmax(0,1fr));gap:2px}.r .nm{font-size:13px;padding:0}.r span:nth-child(even){font-size:0}.rowb{grid-template-columns:repeat(3,minmax(0,1fr))}.face{grid-template-columns:repeat(2,minmax(0,1fr))}.lcd{grid-column:1/-1;order:-1}.pads .pad{letter-spacing:-.05em}footer ul{columns:1}.slices small{font-size:13px;left:1px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="band hero" id="top"><div class="in">
+<div class="txt"><h1>SP-404 MK2 입문 가이드</h1>
+<p>버튼이 하는 일부터 장르별 비트까지, 4주 동안 한 주에 한 가지 기술만 손에 익히는 매뉴얼입니다.</p>
+<p><b>그림을 직접 눌러 보세요.</b> 패드는 소리가 나고, 버튼은 화면에 설명이 뜹니다. <kbd>SHIFT</kbd>를 켜면 패드마다 숨어 있는 두 번째 기능이 보입니다. 궁금한 기능은 <a href="#search" style="color:inherit;font-weight:700">바로 검색</a>하세요.</p>
+<p style="font-size:14px">키보드 1234 / QWER / ASDF / ZXCV로도 패드를 칠 수 있습니다. Roland 레퍼런스 매뉴얼 v5.50 기준입니다. 배치는 실물을 따르되, 가운데 버튼 줄은 읽기 쉽게 나눴습니다. 소리는 이 페이지가 합성한 예시음입니다.</p></div>
+<div class="dev" id="dev"><div class="ctl"><button class="knob" data-b="VOLUME"><i></i>VOLUME</button><button class="knob" data-b="CTRL 1"><i></i>CTRL 1</button><button class="knob" data-b="CTRL 2"><i></i>CTRL 2</button><button class="knob" data-b="CTRL 3"><i></i>CTRL 3</button></div>
+<div class="face"><div class="fxc" id="fl"></div><div class="lcd" id="lcd" aria-live="polite"><b>패드를 쳐 보세요</b><span>1~8은 드럼, 9~16은 잘라 놓은 건반 조각입니다.</span></div><div class="fxc" id="fr"></div></div>
+<div class="rowb" id="btns"></div><div class="pads" id="pads"></div></div>
+</div></header>
+
+<nav aria-label="목차"><div><a href="#search">기능 검색</a><a href="#basics">기초 기능</a><a href="#course">4주 커리큘럼</a><a href="#patterns">장르별 드럼 패턴</a><a href="#tips">팁과 문제 해결</a><a href="#check">체크리스트</a></div></nav>
+
+<main>
+<section class="band find" id="search"><div class="in">
+<h2>기능과 단축키 검색</h2>
+<p>매뉴얼 174쪽에서 기능, 단축키, 이펙트, 에러 메시지를 한국어로 정리했습니다. 한국어, 영어, 버튼 이름 모두 됩니다.</p>
+<div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="예: 하이햇 롤, SHIFT 14, 이펙트 저장" aria-label="기능이나 단축키 검색"><button id="qx">지우기</button></div>
+<div class="tryq" id="tryq"></div><div class="scroll cats" id="cats"></div>
+<p id="qn" aria-live="polite" style="font-weight:700;max-width:none"></p><div class="hits" id="hits"></div><button class="more" id="more">더 보기</button>
+<p style="font-size:14px">패널 그림에서 청록은 누르고 있을 버튼, 주황은 누르거나 돌릴 버튼입니다. 노트와 메모는 이 브라우저에만 저장됩니다.</p>
+</div></section>
+
+<section class="band" id="basics"><div class="in">
+<h2>기초 기능</h2>
+<div class="two"><div class="stackg"><h3>패드 16개 × 뱅크 10개 = 샘플 160개</h3><p>프로젝트 하나에 뱅크 A~J가 있고, 뱅크마다 패드가 16개입니다. 뱅크 버튼 <kbd>A/F</kbd>~<kbd>E/J</kbd>는 한 번 누르면 A~E, 두 번 누르면 F~J로 넘어갑니다.</p><p>소리 없이 샘플만 고르려면 <kbd>VALUE</kbd>를 누른 채 패드를 칩니다. 모든 소리를 멈추는 비상 버튼은 <kbd>SHIFT</kbd> + <kbd>EXIT</kbd>이니 가장 먼저 외워 두세요.</p></div>
+<div class="nest"><b>프로젝트</b><div class="banks" id="banks"></div><b>뱅크 A의 패드</b><div class="mini" id="mini"></div></div></div>
+<h3>재생 방식: 같은 샘플도 버튼 하나로 달라집니다</h3>
+<div class="modes" id="modes"></div>
+<h3>소리가 지나가는 길</h3>
+<p>패드마다 BUS 1, BUS 2, DRY 중 한 곳으로 갑니다. 그림은 두 버스를 나란히 쓰는 TYPE B이고, TYPE A에서는 BUS 1 다음에 BUS 2를 차례로 지납니다. DRY는 설정(DRY Routing)에 따라 BUS 3·4를 건너뛸 수도, 지날 수도 있습니다.</p>
+<div><div class="flow"><div><b>패드</b>샘플 재생</div><i>→</i><div class="bus"><span><b>BUS 1</b> 이펙트</span><span><b>BUS 2</b> 이펙트</span><span><b>DRY</b> 이펙트 없음</span></div><i>→</i><div><b>BUS 3 → 4</b>전체에 거는 이펙트</div><i>→</i><div><b>출력</b>스피커·헤드폰</div></div>
+<div class="back" style="margin-top:12px"><b>리샘플</b>: 지금 들리는 소리를 이펙트째 새 패드에 녹음해 처음으로 돌려보냅니다</div></div>
+<h3>어느 화면에서든 쓰는 공통 키</h3><dl class="keys" id="k0"></dl>
+<h3>이펙트 버튼 여섯 개</h3><div class="fxl" id="fxl"></div>
+</div></section>
+
+<section class="band" id="course" style="background:var(--panel)"><div class="in">
+<h2>초보자용 4주 커리큘럼</h2>
+<div class="road"><a href="#w1"><b>1주차</b><span>기본 조작<br>1분 즉흥 연주</span></a><a href="#w2"><b>2주차</b><span>샘플링과 찹<br>30초 재배열</span></a><a href="#w3"><b>3주차</b><span>패턴 시퀀서<br>4마디 비트</span></a><a href="#w4"><b>4주차</b><span>이펙트와 리샘플링<br>1분 변형 버전</span></a></div>
+<ul><li>매주 결과물은 1분 이내 루프 하나면 충분합니다. 완성곡보다 끝낸 루프가 실력을 더 빨리 올립니다.</li><li>메뉴를 외우지 말고 손으로 반복하세요. 같은 동작을 10번 하면 매뉴얼을 안 봐도 됩니다.</li><li>작업 전후로 SD카드를 백업하세요. 지운 샘플은 되살릴 방법이 없습니다.</li></ul>
+
+<article class="week" id="w1"><h3>1주차: 샘플을 내 뜻대로 재생하기</h3><p>남이 만든 샘플 16개를 패드에 올리고 각각 원하는 방식으로 재생합니다. 녹음은 아직 하지 않습니다.</p>
+<div class="two"><div class="stackg"><h4>불러오기</h4><ol><li>WAV 파일을 SD카드의 IMPORT 폴더에 넣습니다. Roland의 SP-404MKII 앱으로 옮겨도 됩니다.</li><li><kbd>SHIFT</kbd> + 패드 14로 IMPORT를 열어 빈 패드에 배정합니다.</li><li>드럼 원샷 4개, 루프 4개, 보컬·효과음 4개, 아무거나 4개로 뱅크 A를 채웁니다.</li></ol></div>
+<div class="stackg"><h4>재생 방식 바꾸고 다듬기</h4><ol><li>GATE, LOOP, REVERSE, BPM SYNC, ROLL을 켜고 끄며 차이를 듣습니다.</li><li>킥 앞의 무음을 <kbd>START/END</kbd>로 자릅니다. 0.05초만 잘라도 타이밍이 확 달라집니다.</li><li><kbd>PITCH/SPEED</kbd>로 보컬을 −5반음 내려 봅니다.</li><li><kbd>SHIFT</kbd> + <kbd>PITCH/SPEED</kbd>의 엔벨로프로 소리가 서서히 들어오고 빠지게 합니다.</li></ol></div></div>
+<div class="fig"><b>START/END: 앞의 무음을 잘라야 치는 순간 소리가 납니다</b><svg id="trim" viewBox="0 0 600 130" preserveAspectRatio="none" style="height:120px" role="img" aria-label="킥 앞의 무음 구간을 잘라내는 파형 그림"></svg><div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#ffa27e">왼쪽 빗금: 잘라낼 무음</span><span style="color:#7ff0e3">청록 선: START와 END</span></div></div>
+<dl class="keys" id="k1"></dl><p class="done">결과물: 뱅크 A의 16개 패드를 손으로 친 1분짜리 즉흥 연주를 휴대폰으로 녹음하기</p></article>
+
+<article class="week" id="w2"><h3>2주차: 소리를 쪼개 내 악기로 만들기</h3><p>소리 하나를 직접 녹음해 8조각 이상으로 쪼개고 패드에 뿌립니다. SP-404 작법의 핵심입니다.</p>
+<div class="fig"><b>찹 체험: 드럼 루프 1마디를 나누고, 조각을 눌러 보세요</b><div class="btns" id="cm"></div><div class="slices" id="slices"></div><div class="btns"><button id="cp">순서대로 재생</button><button id="cs">섞어서 재생</button></div><span>4·8·16은 균등 분할, TRANSIENT는 소리가 튀는 지점에서 자르는 방식입니다. 번호가 조각이 놓일 패드입니다.</span></div>
+<div class="two"><div class="stackg"><h4>녹음하기</h4><ol><li>휴대폰이나 악기는 뒤쪽 LINE IN에, 마이크와 기타는 앞쪽 INPUT에 꽂고 <kbd>EXT SOURCE</kbd>를 켭니다.</li><li><kbd>REC</kbd>를 누르고, 빨갛게 깜빡이는 빈 패드를 고릅니다.</li><li><kbd>CTRL 3</kbd>으로 입력 볼륨을 맞춥니다. 가장 큰 부분에서도 미터가 빨간색에 닿지 않게 합니다.</li><li><kbd>REC</kbd>로 시작하고, 같은 패드나 <kbd>REC</kbd>를 다시 눌러 끝냅니다.</li></ol><p>방금 연주한 걸 놓쳤다면 <kbd>MARK</kbd> → <kbd>REC</kbd> → 빈 패드를 누르세요. 스킵백 샘플링이 직전 25초까지 되살립니다.</p></div>
+<div class="stackg"><h4>쪼개서 패드에 놓기</h4><ol><li>패드를 고르고 <kbd>SHIFT</kbd> + <kbd>START/END</kbd>로 마커 화면을 엽니다.</li><li>마커를 답니다.<ul><li>손으로: <kbd>CTRL 1</kbd>로 커서를 옮기고 <kbd>MARK</kbd></li><li>귀로: 재생하면서 쪼갤 순간마다 파랗게 깜빡이는 패드 2~16</li><li>자동으로: <kbd>VALUE</kbd> 메뉴의 AUTO MARK</li></ul></li><li><kbd>VALUE</kbd>를 눌러 ASSIGN TO PAD를 고르고, 놓을 패드를 정한 뒤 확정합니다.</li></ol></div>
+<div class="stackg"><h4>한 조각으로 멜로디 만들기</h4><p><kbd>SHIFT</kbd> + 패드 4로 크로매틱 모드를 열면 패드 16개가 반음씩 다른 건반이 됩니다. 짧은 보컬 한 음절이나 기타 한 음이 가장 잘 먹힙니다.</p></div>
+<div class="stackg"><h4>무엇을 샘플링할까</h4><ul><li>중고 LP·카세트의 2~4마디 (개인 연습용)</li><li>지하철 안내음, 문 닫히는 소리, 키보드 타건 같은 생활 소음</li><li>Demucs로 분리한 드럼·보컬 스템. 찹이 훨씬 깨끗해집니다</li></ul></div></div>
+<dl class="keys" id="k2"></dl><p class="done">결과물: 한 소스를 8조각 이상으로 찹해 원곡과 다른 순서로 쳐 본 30초 녹음</p></article>
+
+<article class="week" id="w3"><h3>3주차: 4마디 비트 찍기</h3><p>2주차에 찹한 소리로 4마디 패턴을 완성합니다. 드럼은 TR-REC로 찍고, 위에 얹는 소리는 실시간으로 녹음합니다.</p>
+<div class="two"><div class="stackg"><h4>공통 준비</h4><ol><li><kbd>PATTERN SELECT</kbd>를 켜고 <kbd>REC</kbd>를 누른 뒤 저장할 패드를 고릅니다.</li><li><kbd>CTRL 1</kbd>로 템포, <kbd>CTRL 2</kbd>로 길이를 정합니다. 처음엔 4마디로 합니다.</li><li><kbd>REMAIN</kbd>으로 방식을 고릅니다. 불이 계속 켜지면 실시간, 깜빡이면 TR-REC입니다.</li></ol></div>
+<div class="stackg"><h4>TR-REC로 드럼 찍기</h4><ol><li><kbd>REC</kbd>로 시작하고 <kbd>SUB PAD</kbd>를 누른 채 킥 패드를 고릅니다.</li><li>킥을 넣을 칸(1, 9번)을 누릅니다.</li><li>스네어(5, 13번)와 하이햇(홀수 칸 전부)을 같은 방법으로 넣습니다.</li><li><kbd>VALUE</kbd>로 다음 마디를 채우고, 다 되면 <kbd>EXIT</kbd>를 누릅니다. 한 번이면 녹음이 끝나며 저장되고, 두 번이면 재생도 멈춥니다.</li></ol><p><a href="#patterns">아래 시퀀서에서 같은 방식으로 미리 찍어 볼 수 있습니다.</a></p></div>
+<div class="stackg"><h4>실시간으로 얹기</h4><ol><li>패턴을 재생하며 <kbd>REC</kbd>를 누르면 기존 드럼 위에 덧녹음됩니다.</li><li><kbd>VALUE</kbd>로 퀀타이즈를 정합니다. GRID 16은 박자에 맞춰 정리하고, Off는 친 그대로 남깁니다.</li><li>녹음 중 <kbd>REC</kbd>를 누르면 녹음 없이 연습하는 리허설 모드가 됩니다.</li><li>실수하면 <kbd>SHIFT</kbd> + <kbd>PATTERN SELECT</kbd>로 되돌립니다.</li><li>끝내는 방법은 TR-REC와 같습니다. <kbd>EXIT</kbd> 한 번에 저장, 두 번에 정지입니다.</li></ol></div>
+<div class="stackg"><h4>그루브 만들기</h4><ul><li>퀀타이즈를 SHUFFLE 16으로 바꾸면 스윙이 걸려 로파이처럼 출렁입니다.</li><li>Off로 두고 손으로 치면 딜라식 '취한 박자'가 됩니다. 처음엔 하이햇만 Off로 쳐 보세요.</li><li>TR-REC의 START 값을 앞뒤로 밀면 특정 소리만 살짝 밀 수 있습니다.</li></ul></div></div>
+<dl class="keys" id="k3"></dl><p class="done">결과물: 드럼 + 찹 샘플 + 베이스나 텍스처 하나로 된 4마디 루프</p></article>
+
+<article class="week" id="w4"><h3>4주차: 나만의 질감 만들기</h3><p>이펙트를 건 소리를 다시 녹음해 원본과 전혀 다른 새 소리를 만듭니다.</p>
+<div class="fig"><b>리샘플 반복 레시피: 이 한 바퀴를 세 번 돌립니다</b><div class="road" style="gap:3px"><a><b>이펙트</b><span>원본에 질감 하나를 건다</span></a><a><b>리샘플</b><span>빈 패드에 이펙트째 녹음</span></a><a><b>찹</b><span>다시 쪼개 순서를 바꾼다</span></a><a><b>다른 이펙트</b><span>이전과 다른 것을 걸고 다시</span></a></div><span>단계마다 다른 패드에 남기면 변화를 비교할 수 있습니다. 테이프를 여러 번 복사한 듯한 열화가 쌓이는데, 플런더포닉스와 테이프 뮤직의 질감이 바로 이것입니다.</span></div>
+<div class="two"><div class="stackg"><h4>버스에 이펙트 나눠 걸기</h4><ol><li><kbd>BUS FX</kbd>로 BUS 1을 골라 VinylSim이나 Cassette Sim을 겁니다. 다시 눌러 BUS 2에는 DJFX Looper를 겁니다.</li><li><kbd>REMAIN</kbd>을 누른 채 패드를 치면 지금 고른 버스와 DRY가 번갈아 바뀝니다. BUS 1을 고르고 드럼을, BUS 2를 고르고 텍스처를 보냅니다.</li><li><kbd>SHIFT</kbd> + 패드 16에서 FAVORITE 1~16 중 하나를 고르고, BUS 3·4 탭에서 Compressor나 Lo-fi를 약하게 겁니다.</li></ol></div>
+<div class="stackg"><h4>리샘플링</h4><ol><li>이펙트가 걸린 상태로 <kbd>RESAMPLE</kbd>을 누르고 빈 패드를 고릅니다. <kbd>RECORD SETTING</kbd>의 ROUTING은 Mix여야 합니다.</li><li>소스 패드를 치거나 <kbd>REC</kbd>를 누르면 녹음이 시작됩니다.</li><li><kbd>REC</kbd>나 녹음 중인 패드를 다시 누르면 끝납니다.</li><li><kbd>PATTERN SELECT</kbd>를 켜 두고 하면 패턴 전체가 샘플 하나가 됩니다.</li></ol></div></div>
+<div class="stackg"><h4>순간만 걸기</h4><p><kbd>VALUE</kbd>를 누른 채 이펙트 버튼을 누르면 누르는 동안만 걸립니다. 드랍 직전 1마디만 DJFX Looper나 Filter+Drive를 거는 연습을 하세요. 라이브에서 가장 많이 쓰는 손기술입니다.</p></div>
+<dl class="keys" id="k4"></dl><p class="done">결과물: 3주차 패턴을 리샘플한 뒤 찹하고 재배열한 1분짜리 변형 버전</p></article>
+</div></section>
+
+<section class="band seqb" id="patterns"><div class="in">
+<h2>장르별 드럼 패턴</h2>
+<p class="sub">장르를 고르고 재생해 보세요. 칸을 누르면 소리를 넣고 뺄 수 있습니다. 함께 나오는 패드 그림은 TR-REC에서 실제로 눌러야 할 번호입니다. 장르마다 대표적인 뼈대 하나씩을 골랐으니 출발점으로 쓰세요.</p>
+<div class="gen" id="gen"></div>
+<div class="info"><div><h3 id="gn"></h3><p id="gd" style="margin-top:8px"></p></div><p id="gt"></p></div>
+<div class="bar"><button class="play" id="play">재생</button><label for="bpm">템포<input id="bpm" type="range" min="60" max="180"><output id="bo"></output></label><label for="sw">스윙<input id="sw" type="range" min="50" max="70"><output id="so"></output></label><button class="ghostb" id="reset">원래 패턴으로</button><button class="ghostb" id="clear">모두 지우기</button></div>
+<div class="work"><div class="grid" id="grid"></div><div class="stackg"><b id="tl"></b><div class="pads tr" id="tr"></div><span class="leg">왼쪽 악기 이름을 누르면 그 소리의 패드 위치로 바뀝니다. 기기에서는 <kbd>SUB PAD</kbd> + 패드로 소리를 고릅니다.</span></div></div>
+<p class="leg">진한 주황은 세게, 연한 주황은 보통, 갈색은 아주 약하게(고스트 노트), 줄무늬는 한 칸을 둘로 쪼갠 연타입니다. TR-REC에서는 <kbd>CTRL 3</kbd>으로 칸별 세기를, SUBSTEP(<kbd>CTRL 1</kbd>)으로 연타를 정합니다. 여기의 스윙 50%는 기기의 SHUFFLE 0과 같고, 매뉴얼은 +10~16을 듣기 좋은 범위로 권합니다.</p>
+</div></section>
+
+<section class="band" id="tips"><div class="in">
+<h2>팁과 문제 해결</h2>
+<h3>초보가 자주 막히는 지점</h3><p>대부분 기능을 몰라서가 아니라 설정 하나를 놓쳐서 생깁니다.</p><div class="fix" id="fix"></div>
+<div class="two"><div class="stackg"><h3>적게 거는 것이 더 404답습니다</h3><p>처음부터 이펙트를 겹치지 마세요. 버스당 하나, 전체에 하나만 걸어도 충분히 SP-404다운 소리가 납니다. 노브 값은 자동으로 저장되지 않으니 마음에 들면 <kbd>SHIFT</kbd> + <kbd>MARK</kbd>를 3초 이상 눌러 둡니다.</p></div>
+<div class="stackg"><h3>패턴을 이어 곡처럼 만들기</h3><p>패턴 체인은 최대 16개 패턴을 순서대로 재생합니다. <kbd>PATTERN SELECT</kbd>를 켜고 <kbd>HOLD</kbd>를 누른 채 패드로 체인 번호를 고릅니다. 이을 패턴을 차례로 누르고, <kbd>SUB PAD</kbd>로 재생하고, <kbd>EXIT</kbd>로 저장합니다. <kbd>REMAIN</kbd>은 반복 방식을 바꿉니다.</p></div>
+<div class="stackg"><h3>노브 움직임도 녹음됩니다</h3><p>패턴을 재생하고 <kbd>REC</kbd>, 이어서 <kbd>MARK</kbd>를 누르면 이펙트를 켜고 끈 순간과 노브 조작이 패턴에 기록됩니다. <kbd>EXIT</kbd>로 끝내면 패턴과 함께 그대로 재생됩니다.</p></div>
+<div class="stackg"><h3>공연 전에 잠그기</h3><p><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd>을 3초 눌러 라이브 모드로 편집 버튼을 막고, <kbd>SHIFT</kbd> + <kbd>COPY</kbd>로 아끼는 뱅크를 보호하세요.</p></div></div>
+<h3>매일 15분 루틴</h3><div class="day"><div style="width:20%"><b>3분</b>어제 만든 루프를 듣고 한 군데만 고치기</div><div style="width:33.3%"><b>5분</b>새 소스 하나를 샘플링해서 찹하기</div><div style="width:33.3%"><b>5분</b>찹한 소리로 1~2마디 패턴 찍기</div><div style="width:13.4%"><b>2분</b>이펙트 걸고 리샘플</div></div>
+<div id="check" class="stackg"><h3>실력 체크리스트</h3><p>눈 감고도 되면 체크하세요. 전부 채우면 입문 단계는 끝입니다. 체크는 이 브라우저에만 저장됩니다.</p><div class="meter"><i id="mt"></i></div><b id="mc"></b><div class="chk" id="chk"></div></div>
+<h3>그다음 한 걸음</h3><p>4주를 끝내면 곡보다 세트를 목표로 하세요. 패턴 여러 개를 이은 10분짜리 라이브 세트가 SP-404다운 다음 과제입니다.</p>
+<ul><li>패턴 4~8개를 체인으로 이어 재생하기</li><li>이펙트 움직임을 패턴에 기록하기</li><li>SP 출력을 오디오 인터페이스로 Ableton에 녹음해 세트 전체를 남기기</li><li>Teebs, Mndsgn, Ras G의 라이브 영상을 보며 언제 어떤 이펙트를 거는지 적어 보기</li><li>4주차 레시피로 만든 소리만으로 한 곡 완성하기</li></ul>
+</div></section>
+</main>
+<footer class="band"><div class="in"><h3>출처</h3><ul id="src"></ul><p>Roland와 무관한 개인 학습용 가이드입니다. 기능 설명은 Reference Manual v5.50을 요약한 것입니다. 시스템 버전이 낮으면 없는 기능이나 다른 단축키가 있을 수 있습니다.</p></div></footer>
+
+<script src="refs.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),K=s=>s.replace(/\[(.+?)\]/g,'<kbd>$1</kbd>');
+/* ---------- 합성음 ---------- */
+let ac,out,nz;
+const audio=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=.8;out.connect(g).connect(ac.destination);nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume().catch(()=>{});return ac};
+const env=(t,v,d)=>{const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);g.connect(out);return g};
+const osc=(t,f,f2,v,d,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.35);o.connect(env(t,v,d));o.start(t);o.stop(t+d)};
+const noise=(t,type,f,v,d)=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter();s.buffer=nz;q.type=type;q.frequency.value=f;s.connect(q).connect(env(t,v,d));s.start(t,Math.random()*.3);s.stop(t+d)};
+const snd={K:(t,v)=>osc(t,150,46,v,.36),S:(t,v)=>{osc(t,210,150,v*.5,.13,'triangle');noise(t,'highpass',1400,v*.6,.19)},H:(t,v)=>noise(t,'highpass',8000,v*.35,.05),O:(t,v)=>noise(t,'highpass',7000,v*.32,.3),C:(t,v)=>{for(const d of[0,.011,.023])noise(t+d,'bandpass',1500,v*.8,d>.02?.17:.03)},R:(t,v)=>osc(t,1700,900,v*.4,.05,'triangle')};
+const chord=(t,r)=>[0,3,7,10].forEach(n=>osc(t,220*2**((r+n)/12),0,.13,.9,'triangle'));
+/* ---------- 기기 ---------- */
+const padS=[['킥',t=>snd.K(t,1)],['스네어',t=>snd.S(t,1)],['하이햇',t=>snd.H(t,1)],['오픈햇',t=>snd.O(t,1)],['클랩',t=>snd.C(t,1)],['림',t=>snd.R(t,1)],['로우 톰',t=>osc(t,120,75,.8,.4)],['하이 톰',t=>osc(t,210,130,.7,.32)],...[-12,-9,-7,-5,-2,0,3,5].map((n,i)=>['건반 '+(i+1),t=>chord(t,n)])];
+const padF=[['벨로시티 고정','세게 치든 약하게 치든 최대 세기 127로 재생합니다.'],['16단계 세기','한 소리를 패드 16개에 세기만 다르게 펼칩니다.'],['CUE','공연 중 헤드폰으로 먼저 들어 보는 기능입니다.'],['크로매틱','한 샘플을 반음씩 다른 16개 음으로 연주합니다.'],['패드 교환','두 패드의 샘플 자리를 맞바꿉니다.'],['설정 초기화','샘플에 준 파라미터를 처음 값으로 돌립니다.'],['패드 링크','한 패드를 치면 묶어 둔 패드가 함께 울립니다.'],['뮤트 그룹','같은 그룹에서 하나가 울리면 앞의 소리가 멈춥니다. 하이햇에 좋습니다.'],['메트로놈','메트로놈을 켜고 끕니다.'],['카운트인','녹음 시작 전 박자를 세어 줍니다.'],['탭 템포','템포 화면을 엽니다. SUB PAD를 박자에 맞춰 두드리면 템포가 정해집니다.'],['게인','입출력 게인 설정을 엽니다.'],['유틸리티','시스템 설정이 모인 메뉴를 엽니다.'],['불러오기/내보내기','샘플 불러오기, SD카드 포맷 메뉴를 엽니다.'],['패드 설정','패드 관련 설정 화면을 엽니다.'],['이펙트 설정','BUS 3·4 등 이펙트 설정 화면을 엽니다.']];
+const FX={'FILTER+DRIVE':'저음·고음을 깎고 거칠게 일그러뜨립니다.',RESONATOR:'소리에 음정이 있는 공명을 입힙니다.',DELAY:'소리를 메아리처럼 되풀이합니다.',ISOLATOR:'저·중·고역을 따로 줄이거나 키웁니다.','DJFX LOOPER':'짧은 구간을 붙잡아 반복하고 속도를 비틉니다.',MFX:'나머지 이펙트를 고릅니다. MFX를 누른 채 VALUE를 돌리세요.'};
+const B={'PATTERN SELECT':['패드가 샘플 대신 패턴을 고르는 모드로 바뀝니다.','방금 입력 되돌리기 (패턴 녹음 중)'],'PATTERN EDIT':['패턴의 길이와 재생 구간을 고칩니다.'],'RECORD SETTING':['샘플과 패턴의 녹음 설정을 엽니다.','사운드 제너레이터: 신스 소리 만들기'],'START/END':['샘플의 시작점과 끝점을 자릅니다.','마커 화면 열기. 찹은 여기서 시작합니다'],'PITCH/SPEED':['음정과 재생 속도를 바꿉니다.','엔벨로프: 서서히 들어오고 빠지기'],MARK:['스킵백 샘플링. 방금 연주한 소리를 되살립니다. 마커 화면에서는 마커를 답니다.','3초 이상 누르면 BUS 1·2 이펙트 값 저장'],
+DEL:['지웁니다. 되살릴 수 없으니 백업 먼저.'],REC:['녹음을 준비하고 시작합니다.','패턴 재생 중이면 바로 TR-REC로 전환'],RESAMPLE:['지금 들리는 소리를 이펙트째 다시 녹음합니다.','샘플 머지: 여러 샘플을 하나로 합치기'],'BPM SYNC':['템포에 맞춰 늘이거나 줄입니다.','뱅크 전체의 BPM SYNC 켜고 끄기'],GATE:['누르는 동안만 재생합니다.','뱅크 전체의 GATE 켜고 끄기'],LOOP:['끝나면 처음부터 반복합니다.','앞뒤로 왕복하는 핑퐁 루프'],
+EXIT:['한 단계 뒤로 가거나 취소합니다.','모든 샘플 재생 정지. 비상 버튼입니다'],COPY:['샘플이나 패턴을 복사합니다.','뱅크 보호'],REMAIN:['누른 채 패드를 치면 그 샘플을 보낼 버스가 바뀝니다. 누르고 있으면 샘플 정보가 보입니다.','3초 누르면 라이브 모드로 편집 버튼 잠금'],REVERSE:['거꾸로 재생합니다.','함께 누른 채 패드를 치면 패드 뮤트'],ROLL:['누른 채 패드를 치면 잘게 연타합니다.','연타 간격 설정'],SHIFT:['켜 두면 다른 버튼과 패드의 두 번째 기능이 나옵니다.'],
+...Object.fromEntries(['A/F','B/G','C/H','D/I','E/J'].map(n=>[n,[`뱅크 ${n[0]}, 한 번 더 누르면 ${n[2]}.`,'그 뱅크의 전체 음량 조절']])),VALUE:['돌리면 선택, 누르면 확정하거나 메뉴를 엽니다. 실물은 노브입니다.','스킵백 샘플링과 루퍼 전환']};
+const SB={'BUS FX':['이펙트를 걸 버스를 고릅니다. 켜짐은 BUS 1, 깜빡임은 BUS 2.','버스 뮤트: 잔향만 남기고 끊기'],HOLD:['GATE가 켜진 샘플을 손을 떼도 계속 울립니다.','재생 중인 샘플 일시정지'],'EXT SOURCE':['외부에서 들어오는 소리를 켜고 끕니다.','입력 설정'],'SUB PAD':['방금 친 패드를 다시 울립니다. TR-REC에서는 누른 채 패드를 쳐 찍을 소리를 고릅니다.','프로젝트 고르기']};
+const X={VOLUME:'전체 음량입니다.','CTRL 1':'화면의 첫 번째 값을 조절합니다. 패턴 설정에서는 템포입니다.','CTRL 2':'화면의 두 번째 값을 조절합니다. 패턴 설정에서는 길이입니다.','CTRL 3':'화면의 세 번째 값을 조절합니다. 녹음 화면에서는 입력 음량입니다.'};
+const wb=n=>n.replace(/([/+])/g,'$1<wbr>');
+let shift=false;const say=(a,b)=>{$('lcd').innerHTML=`<b>${a}</b><span>${b}</span>`;$('lcd').scrollTop=0};
+const bt=n=>`<button data-b="${n}">${wb(n)}</button>`,fk=Object.keys(FX);$('btns').innerHTML=Object.keys(B).map(bt).join('');$('fl').innerHTML=fk.slice(0,3).map(bt).join('');$('fr').innerHTML=fk.slice(3).map(bt).join('');
+const drawPads=()=>$('pads').innerHTML=padS.map((p,i)=>`<button class="pad" data-p="${i}"><b>${i+1}</b>${shift?wb(padF[i][0]):p[0]}</button>`+(i%4===3?`<button class="pad side" data-b="${Object.keys(SB)[i>>2]}">${Object.keys(SB)[i>>2]}</button>`:'')).join('');drawPads();
+const hit=i=>{const e=$('pads').querySelector(`[data-p="${i}"]`);e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),140);if(shift)say('SHIFT + 패드 '+(i+1)+': '+padF[i][0],padF[i][1]);else{audio();padS[i][1](ac.currentTime+.005);say('패드 '+(i+1)+': '+padS[i][0],i<8?'한 번 치면 끝까지 울리는 원샷 드럼입니다.':'코드 샘플을 음정별로 놓은 예시입니다.')}};
+$('pads').addEventListener('pointerdown',e=>{const p=e.target.closest('[data-p]');if(p)hit(+p.dataset.p)});
+$('pads').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p&&e.detail===0)hit(+p.dataset.p)});
+$('dev').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const n=b.dataset.b;if(X[n])return say(n,X[n]);
+if(n==='SHIFT'){shift=!shift;b.classList.toggle('on',shift);document.body.classList.toggle('shift',shift);drawPads();return say('SHIFT '+(shift?'켜짐':'꺼짐'),shift?'패드와 버튼을 눌러 두 번째 기능을 확인하세요. 실제 기기에서는 SHIFT를 누른 채 조작합니다.':'패드를 치면 다시 소리가 납니다.')}
+const d=B[n]||SB[n],f=` <a href="#search" data-q="${n}">관련 기능 모두 보기</a>`;if(FX[n])return say(n,(shift?'SHIFT 조합은 없습니다. VALUE를 누른 채 누르면 누르는 동안만 걸립니다.':FX[n])+f);
+say(shift?'SHIFT + '+n:n,(shift?d[1]||'SHIFT 조합이 없는 버튼입니다.':d[0])+f)});
+const km='1234qwerasdfzxcv';addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const i=[...km].findIndex(c=>e.code===(/\d/.test(c)?'Digit':'Key')+c.toUpperCase());if(i>=0)hit(i)});
+/* ---------- 기초 ---------- */
+$('banks').innerHTML=[...'ABCDEFGHIJ'].map(c=>`<span>${c}</span>`).join('');$('mini').innerHTML=Array.from({length:16},(_,i)=>`<span>${i+1}</span>`).join('');
+const tri=(x,w,r,cut=1)=>r?`<path d="M${x} 50L${x+w} 14V86Z"/>`:`<path d="M${x} 14L${x+w*cut} ${14+36*cut}V${86-36*cut}L${x} 86Z"/>`;
+const M=[['원샷','한 번 치면 끝까지 재생됩니다. VALUE를 누른 채 GATE로 켭니다.',tri(12,130),14],['GATE','누르는 동안만 납니다. 긴 패드나 보컬을 손으로 끊을 때 씁니다.',tri(12,130,0,.45),58],['LOOP','끝나면 처음부터 반복합니다. 드럼 루프와 텍스처에 씁니다.',[0,1,2].map(i=>tri(12+i*60,57)).join(''),176],['핑퐁 루프','앞뒤로 왕복합니다. 앰비언트 텍스처에 특히 좋습니다.',tri(12,57)+tri(72,57,1)+tri(132,57),176],['REVERSE','거꾸로 재생합니다. 심벌 역재생과 몽환적인 전환에 씁니다.',tri(12,130,1),130],['BPM SYNC','템포가 다른 루프를 눈금에 맞춰 늘이거나 줄입니다.',`<path d="M10 8V92M70 8V92M130 8V92M190 8V92" style="stroke:var(--sub);stroke-dasharray:4"/>`+[0,1,2].map(i=>tri(10+i*60,60)).join(''),180],['ROLL','누르는 동안 잘게 연타합니다. 하이햇 롤과 필인에 씁니다.',Array.from({length:9},(_,i)=>tri(12+i*20,17)).join(''),180],['엔벨로프','서서히 들어오고 빠집니다. SHIFT를 누른 채 PITCH/SPEED로 엽니다.','<path d="M12 50L70 16H120L188 50L120 84H70Z"/>',176]];
+$('modes').innerHTML=M.map(m=>`<div><svg viewBox="0 0 200 112" aria-hidden="true"><g style="fill:var(--hot)">${m[2]}</g><rect x="12" y="99" width="${m[3]}" height="6" rx="3" style="fill:#1ba698"/></svg><h4>${m[0]}</h4><p>${m[1]}</p></div>`).join('')+'<p style="grid-column:1/-1" class="sub">주황은 들리는 소리, 아래 청록 막대는 패드를 누르고 있는 시간입니다.</p>';
+const keys=(id,a)=>$(id).innerHTML=a.map(([k,d])=>`<div><dt>${K(k)}</dt><dd>${d}</dd></div>`).join('');
+keys('k0',[['[SHIFT]','다른 버튼·패드의 두 번째 기능을 부른다'],['[VALUE]','돌리면 선택, 누르면 확정이나 메뉴 열기'],['[CTRL 1]~[CTRL 3]','지금 화면의 파라미터 세 개를 바로 조절'],['[REMAIN]','모드 전환: 버스 행선지, 녹음 방식, 크로매틱 연주 방식'],['[EXIT]','한 단계 뒤로, 취소'],['[DEL] / [COPY]','지우기 / 복사'],['[SHIFT] + 패드 14','IMPORT/EXPORT 메뉴, SD카드 포맷'],['[SHIFT] + 패드 15 / 16','패드 설정 / 이펙트 설정']]);
+keys('k1',[['[SHIFT] + [LOOP]','핑퐁 루프'],['[SHIFT] + [BPM SYNC]','뱅크 전체의 BPM SYNC를 한 번에 켜고 끄기'],['[SHIFT] + [ROLL]','연타 간격 설정'],['[SHIFT] + [HOLD]','재생 중인 샘플 일시정지']]);
+keys('k2',[['[RECORD SETTING]','녹음 설정과 입력 이펙트 화면'],['[CTRL 1] (녹음 설정)','녹음할 템포'],['[SHIFT] + 패드 9','메트로놈 켜기·끄기'],['[CTRL 3] / [CTRL 2] / [DEL]','마커 고르기 / 옮기기 / 지우기'],['[RESAMPLE] (마커 화면)','파형이 0인 지점에 붙여 잡음 줄이기'],['[VALUE] 누르기 (마커 화면)','AUTO MARK, ASSIGN TO PAD, DELETE ALL MARKERS'],['[VALUE] (크로매틱)','돌리면 음역, 누르면 스케일: 장조 → 단조 → 도리안 → 프리지안'],['[REMAIN] / [EXIT] (크로매틱)','연주 방식 바꾸기 / 끝내기']]);
+keys('k3',[['[CTRL 2]','패턴 길이 1~64마디'],['[SHIFT] + [CTRL 2]','박자표'],['[SHIFT] + [CTRL 3]','메트로놈 볼륨'],['[SHIFT] + [REC]','재생 중 바로 TR-REC로 전환'],['[DEL] (실시간 녹음 중)','누르고 있는 패드의 입력 삭제'],['[EXIT]','한 번은 녹음 끝내고 저장, 두 번은 재생 정지']]);
+keys('k4',[['[REMAIN] + 뱅크 버튼','뱅크 전체의 행선지를 한 번에 정하기'],['[REMAIN] + [BUS FX]','BUS 1과 2의 이펙트 맞바꾸기'],['[SHIFT] + [BUS FX]','버스 뮤트'],['[VALUE] 누른 채 [CTRL]','숨은 서브 파라미터'],['[MFX] 누른 채 [DJFX LOOPER]','MFX 목록 17번 이후로 바로 가기'],['[MFX] 누른 채 [ISOLATOR]','MFX 목록 33번 이후로 바로 가기']]);
+$('fxl').innerHTML=[['FILTER+DRIVE','인트로에서 고음을 막아 두었다가 드랍에서 활짝 열기'],['RESONATOR','드럼이나 소음에 음정을 입혀 멜로디처럼 쓰기'],['DELAY','보컬 한 마디 끝에만 걸어 여백 채우기'],['ISOLATOR','저역을 잠깐 뺐다가 되돌려 긴장 만들기'],['DJFX LOOPER','드랍 직전 1마디를 붙잡아 더듬거리게 만들기'],['MFX','VinylSim·Cassette Sim으로 낡은 질감, Lo-fi로 거친 해상도']].map(a=>`<div><h4>${a[0]}</h4><p>${a[1]}</p></div>`).join('');
+{let s='';for(let i=0;i<75;i++){const x=i*8+3,a=i<17?1:58*Math.exp(-(i-17)/15)*(.6+.4*Math.abs(Math.sin(i*1.7)))+1;s+=`<rect x="${x}" y="${65-a}" width="5" height="${a*2}" fill="${i<17?'#77737e':'#ff7a47'}"/>`}
+for(let x=0;x<136;x+=14)s+=`<path d="M${x} 130L${Math.min(x+40,138)} ${x+40>138?130-(138-x)*3.25:0}" stroke="#ffa27e" stroke-width="1.5" opacity=".6"/>`;$('trim').innerHTML=s+'<path d="M138 0V130M520 0V130" stroke="#2fd6c5" stroke-width="3"/>'}
+/* ---------- 시퀀서 자료 ---------- */
+const R=[['K','킥'],['S','스네어'],['H','하이햇'],['O','오픈햇'],['C','클랩'],['R','림']],E='----------------';
+const G=[
+['기본 8비트',90,50,'모든 변형의 출발점','킥 1·9, 스네어 5·13, 하이햇은 홀수 칸 전부입니다. 익숙해지면 킥을 한두 칸 옮기는 것부터 시작하세요.',{K:'X-------X-------',S:'----X-------X---',H:'x-x-x-x-x-x-x-x-'}],
+['붐뱁',90,58,'묵직한 킥과 뒤로 기대는 스네어','킥을 8번과 11번에 놓아 스네어 사이를 채웁니다. 드럼에 Filter+Drive를 약하게 걸고 리샘플하면 90년대식 두께가 생깁니다.',{K:'X------x--X-----',S:'----X----o--X---',H:'x-x-x-x-x-x-x-x-',O:'--------------x-'}],
+['로파이 힙합',78,62,'느리고 헐거운 스윙','세기를 전체적으로 낮추고 SHUFFLE 16을 겁니다. 드럼은 VinylSim이나 Cassette Sim을 건 BUS 1로 보내세요.',{K:'x-----x-x-------',S:'----x-------x--o',H:'x-o-x-o-x-o-x-oo',R:'----------o-----'}],
+['딜라풍 비트',88,55,'일부러 어긋난 타이밍','여기서는 킥이 조금 늦고 스네어가 조금 빠르게 재생됩니다. 기기에서는 TR-REC의 START 값을 밀거나, 퀀타이즈를 Off로 두고 직접 치세요.',{K:'X--x---x--x-----',S:'----X-------X--o',H:'x-x-x-x-x-x-x-x-'},{K:.022,S:-.014}],
+['트랩',140,50,'반으로 느껴지는 박과 하이햇 롤','스네어를 9번에만 두면 템포는 빨라도 느리게 들립니다. 하이햇 연타는 SUBSTEP으로 찍거나 ROLL을 누르며 실시간으로 녹음하세요.',{K:'X-----x---X-----',S:'--------X-------',H:'x-x-x-rrx-x-xrrr',C:'--------x-------'}],
+['하우스',124,54,'네 박 킥과 엇박 오픈햇','킥은 1·5·9·13, 오픈햇은 그 사이 3·7·11·15입니다. Isolator로 8마디마다 저역을 뺐다가 되돌려 보세요.',{K:'X---X---X---X---',H:'o-o-o-o-o-o-o-oo',O:'--x---x---x---x-',C:'----X-------X---'}],
+['테크노',132,50,'반복을 밀고 가는 16분 하이햇','변화는 음보다 질감에서 만듭니다. 림에 Delay를 걸고 노브 움직임을 이펙트 모션으로 녹음하세요.',{K:'X---X---X---X---',H:'o-xoo-xoo-xoo-xo',O:'--x---x---x---x-',R:'---x--x----x--x-'}],
+['UK 개러지',132,62,'킥을 비워 만드는 투스텝','네 박 킥에서 두 번째와 네 번째를 빼고 11번에 하나 넣습니다. 스윙이 핵심이라 50%로 낮추면 맛이 사라집니다.',{K:'X---------X-----',S:'----X-------X---',H:'--x---x---x--ox-',R:'-------x-o-----x'}],
+['드럼 앤 베이스',174,50,'빠른 투스텝과 고스트 스네어','약한 스네어 8·10번이 속도감을 만듭니다. 브레이크 샘플을 찹해서 같은 칸에 놓으면 훨씬 살아납니다.',{K:'X---------X-----',S:'----X--o-o--X--o',H:'x-x-x-x-x-x-x-x-'}],
+['레게톤',95,50,'3-3-2로 꺾이는 뎀보우','킥은 네 박, 스네어는 4·7·12·15입니다. 스네어 두 종류를 번갈아 쓰면 더 그럴듯합니다.',{K:'X---X---X---X---',S:'---X--X----X--X-',H:'x-x-x-x-x-x-x-x-'}],
+['펑크(Funk)',100,53,'16분 하이햇과 촘촘한 고스트','고스트 노트의 세기 차이가 전부입니다. SHIFT + 패드 2의 16단계 세기로 실시간 녹음해 보세요.',{K:'X-X---X---X--X--',S:'----X--o-o-oX--o',H:'xoxoxoxoxoxoxox-',O:'---------------x'}],
+['아프로비츠',104,54,'클라베 위에 얹는 가벼운 킥','림이 1·4·7·11·13번에서 3-2 클라베를 연주합니다. 셰이커 역할의 하이햇은 약하게 깔아 두세요.',{K:'X-----x-X-----x-',H:'o-xoo-xoo-xoo-xo',R:'X--X--X---X-X---',S:'------------o---'}]];
+const hot=window.claude?.hot,d0=hot?.data?.seq;let cat='전체',lim=8;let g=0,pat={},off={},row='K',bpm=90,sw=50,on=false,step=0,next=0,timer,vis=[];
+const load=i=>{g=i;pat=Object.fromEntries(R.map(([r])=>[r,[...(G[i][5][r]||E)]]));off=G[i][6]||{};bpm=G[i][1];sw=G[i][2]};
+load(0);if(d0?.pat){load(d0.g);pat=d0.pat;bpm=d0.bpm;sw=d0.sw}
+try{hot?.snapshot(()=>({seq:{g,pat,bpm,sw},find:{q:$('q').value,cat}}))}catch{}
+const cls=c=>c==='-'?'':c==='r'?'r2':c,vn={'-':'비어 있음',X:'세게',x:'보통',o:'약하게',r:'연타'};
+const draw=()=>{const q=G[g];$('gen').innerHTML=G.map((a,i)=>`<button data-g="${i}" class="${i===g?'on':''}" aria-pressed="${i===g}">${a[0]}</button>`).join('');$('gn').textContent=q[0];$('gd').textContent=q[3]+', '+q[1]+' BPM 안팎';$('gt').textContent=q[4];$('bpm').value=bpm;$('sw').value=sw;$('bo').textContent=bpm;$('so').textContent=sw+'%';cells()};
+const cells=()=>{$('grid').innerHTML=R.map(([r,n])=>`<div class="r"><button class="nm ${r===row?'on':''}" data-n="${r}">${n}</button>${pat[r].map((c,i)=>`<button data-r="${r}" data-i="${i}" class="${cls(c)}" aria-label="${n} ${i+1}번 ${vn[c]}"></button>`).join('')}</div>`).join('')+`<div class="r"><span></span>${pat.K.map((_,i)=>`<span>${i+1}</span>`).join('')}</div>`;
+$('tl').textContent=R.find(a=>a[0]===row)[1]+'을 넣을 패드'.replace(/^을/,/[스어]$/.test(R.find(a=>a[0]===row)[1])?'를':'을');$('tr').innerHTML=pat[row].map((c,i)=>`<button class="pad ${cls(c)}" data-r="${row}" data-i="${i}">${i+1}</button>`).join('')};
+const tog=e=>{const n=e.target.closest('[data-n]'),c=e.target.closest('[data-r]');if(n){row=n.dataset.n;cells();$('grid').querySelector('.nm.on').focus({preventScroll:true})}else if(c){const{r,i}=c.dataset,p=e.currentTarget;row=r;pat[r][i]=pat[r][i]==='-'?'X':'-';if(!on&&pat[r][i]==='X'){audio();snd[r](ac.currentTime+.005,.9)}cells();p.querySelector(`[data-r="${r}"][data-i="${i}"]`)?.focus({preventScroll:true})}};
+$('grid').addEventListener('click',tog);$('tr').addEventListener('click',tog);
+$('gen').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){load(+b.dataset.g);draw();$('gen').children[g].focus({preventScroll:true})}});
+const V={X:1,x:.62,o:.24,r:.55},fire=(r,c,t,len)=>{snd[r](t,V[c]);if(c==='r')snd[r](t+len/2,V.r*.8)};
+const tick=()=>{while(next<ac.currentTime+.12){const st=15/bpm,sh=step%2?st*(sw-50)/50:0;for(const[r]of R){const c=pat[r][step];if(c!=='-')fire(r,c,Math.max(ac.currentTime,next+sh+(off[r]||0)),st)}vis.push([next+sh,step]);next+=st;step=(step+1)%16}};
+const paint=()=>{if(!on)return;let s=-1;while(vis.length&&vis[0][0]<=ac.currentTime)s=vis.shift()[1];if(s>=0){document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));document.querySelectorAll(`#patterns [data-i="${s}"]`).forEach(e=>e.classList.add('now'))}requestAnimationFrame(paint)};
+const stop=()=>{on=false;clearInterval(timer);vis=[];$('play').textContent='재생';document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))};
+$('play').onclick=()=>{if(on)return stop();audio();on=true;step=0;next=ac.currentTime+.08;timer=setInterval(tick,25);$('play').textContent='정지';paint()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
+$('bpm').oninput=e=>{bpm=+e.target.value;$('bo').textContent=bpm};$('sw').oninput=e=>{sw=+e.target.value;$('so').textContent=sw+'%'};
+$('reset').onclick=()=>{load(g);draw()};$('clear').onclick=()=>{R.forEach(([r])=>pat[r]=[...E]);cells()};draw();
+/* ---------- 검색 ---------- */
+const REF=window.REF||[],PDF='https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf#page=';
+const nz2=s=>s.toLowerCase().replace(/[\s\[\]+\-·.,!?'"~/()→]/g,''),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const IX=REF.map(e=>({e,f:[[e.name,12],[e.en,9],[e.tags,7],[e.keys,6],[e.desc,3],[e.steps.join(' '),1]].map(([s,w])=>[nz2(s),w]),pads:[...e.keys.matchAll(/\[패드 (\d+)\]/g)].map(m=>m[1]),combo:e.keys.includes('+')}));
+const AL={쉬프트:'shift',시프트:'shift',홀드:'hold',게이트:'gate',리메인:'remain',마크:'mark',엑시트:'exit',밸류:'value',카피:'copy',딜리트:'del',삭제:'지우',없애:'지우',볼륨:'음량',효과:'이펙트',저장:'저장',불러오:'가져오',임포트:'import',익스포트:'export',트리거:'trigger'};
+const SW=/^(방법|법|하는법|하는방법|어떻게|뭐야|뭐|뭔가요|무엇|기능|단축키|버튼|해줘|알려줘|싶어|싶은데|안|안돼|안돼요|안되|안됨|왜|좀|하고|the|how|to|button|pad|패드)$/;
+const parse=q=>{q=q.toLowerCase();const pads=[];q=q.replace(/(패드|pad|shift|쉬프트|시프트)\s*\+?\s*(?:패드|pad)?\s*(\d{1,2})(?!\d)/g,(_,a,n)=>{pads.push(String(+n));return /패드|pad/.test(a)?' ':' shift '});
+const t=q.split(/[\s+,?!\[\]]+/).filter(x=>x&&!SW.test(x)).map(x=>{const v=new Set([nz2(x)]),st=x.replace(/(려요|려|져요|나요|돼요|하려면|하는법|하는|하기|으로|에서|을|를|은|는|이|가|로|에|의|기|고|면)$/,'');if(st.length>1)v.add(nz2(st));for(const k in AL)if(x.startsWith(k))v.add(AL[k]);v.delete('');return[...v]}).filter(v=>v.length);return{pads,t}};
+const find=q=>{const{pads,t}=parse(q);if(!pads.length&&!t.length)return{all:true,r:IX.map(i=>i.e)};const full=[],part=[];
+IX.forEach((x,n)=>{let sc=0,ok=0;for(const p of pads)if(x.pads.includes(p)){ok++;sc+=14}for(const v of t){let b=0;for(const w of v)for(const[s,k]of x.f)if(s.includes(w))b=Math.max(b,k+(k>8&&s===w?10:k>8&&s.startsWith(w)?4:0));if(b){ok++;sc+=b}}if(ok)(ok===pads.length+t.length?full:part).push([sc,-n,x.e])});
+const o=a=>a.sort((a,b)=>b[0]-a[0]||b[1]-a[1]).map(a=>a[2]);return full.length?{r:o(full)}:{near:true,r:o(part).slice(0,8)}};
+/* 패널 그림: 실물과 같은 자리 */
+const POS={};[['VOLUME',12],['CTRL 1',37],['CTRL 2',62],['CTRL 3',87]].forEach(([n,x])=>POS[n]=[x,9,5]);POS.VALUE=[91,49,5];
+fk.forEach((n,i)=>POS[n]=[i<3?5:78,19+i%3*8,17,6]);[['PATTERN SELECT','PATTERN EDIT','RECORD SETTING'],['DEL','REC','RESAMPLE'],['EXIT','COPY','REMAIN']].forEach((a,y)=>a.forEach((n,x)=>POS[n]=[5+x*10,46+y*8,8,6]));
+[['START/END','PITCH/SPEED','MARK'],['BPM SYNC','GATE','LOOP','REVERSE','ROLL'],['A/F','B/G','C/H','D/I','E/J','SHIFT']].forEach((a,y)=>a.forEach((n,x)=>POS[n]=[38+x*9.7,46+y*8,8,6]));
+for(let i=0;i<16;i++)POS['패드 '+(i+1)]=[5+i%4*18.5,73+(i>>2)*14,16,12];Object.keys(SB).forEach((n,i)=>POS[n]=[79,73+i*14,16,12]);
+const expand=n=>n==='뱅크'?['A/F','B/G','C/H','D/I','E/J']:n==='이펙트'?fk:/~/.test(n)?(([a,b])=>{const p=n.replace(/ .*/,'');return Array.from({length:b-a+1},(_,i)=>p+' '+(a+i))})(n.match(/\d+/g).map(Number)):[n];
+const mini=k=>{const hd=new Set,pr=new Set;k.split(/ → | \/ /).forEach(c=>{const a=[...c.matchAll(/\[(.+?)\]/g)].map(m=>m[1]);a.forEach((n,i)=>expand(n).forEach(x=>(i<a.length-1?hd:pr).add(x)))});
+return `<svg class="mp" viewBox="0 0 100 132" aria-hidden="true"><rect class="bd" width="100" height="132" rx="6"/><circle class="sc" cx="50" cy="30" r="13"/>${Object.entries(POS).map(([n,p])=>{const c=hd.has(n)?'hd':pr.has(n)?'pr':'';return p.length===3?`<circle class="${c}" cx="${p[0]}" cy="${p[1]}" r="${p[2]}"/>`:`<rect class="${c}" x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" rx="1.5"/>`}).join('')}</svg>`};
+let notes={};try{notes=JSON.parse(localStorage.getItem('sp404-notes'))||{}}catch{}
+const keep=()=>{try{localStorage.setItem('sp404-notes',JSON.stringify(notes));return true}catch{return false}};
+const CATS=['전체','내 노트','단축키',...new Set(REF.map(e=>e.cat))];let shown=[];
+const show=()=>{const q=$('q').value.trim(),f=find(q);let l=f.r;if(cat==='내 노트')l=l.filter(e=>notes[e.id]?.on);else if(cat==='단축키')l=l.filter(e=>e.keys.includes('+'));else if(cat!=='전체')l=l.filter(e=>e.cat===cat);shown=l;
+$('cats').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}" aria-pressed="${c===cat}">${c}${c==='내 노트'?' '+Object.values(notes).filter(n=>n.on).length:''}</button>`).join('');
+$('qn').textContent=!REF.length?'검색 자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.':!l.length?(cat==='내 노트'&&f.all?'아직 담은 항목이 없습니다. 검색 결과에서 노트에 담기를 눌러 보세요.':`찾은 항목이 없습니다.${cat!=='전체'?' 분류를 전체로 바꾸거나':''} 더 짧은 낱말로 검색해 보세요.`):f.near?`모든 낱말이 맞는 항목은 없어 비슷한 ${l.length}개를 보여 드립니다`:f.all?`${cat==='전체'?'전체':cat} ${l.length}개`:`${l.length}개를 찾았습니다`;
+const ws=f.all?[]:parse(q).t.flat().filter(w=>w.length>1||/[가-힣]/.test(w)).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*?^$(){}|\\]/g,'\\$&')),re=ws.length?new RegExp('('+ws.join('|')+')','gi'):0,hl=s=>K(re?esc(s).replace(/&#\d+;|[^&]+/g,m=>m[0]==='&'?m:m.replace(re,'<mark>$1</mark>')):esc(s));
+$('hits').innerHTML=l.slice(0,lim).map((e,i)=>{const n=notes[e.id];return `<article class="hit1">${mini(e.keys)}<div><h3>${hl(e.name)}</h3><div class="en">${hl(e.en)}, ${e.cat}</div>${e.keys?`<div class="ky">${K(esc(e.keys)).replace(/\+/g,m=>' + ').replace(/FILTER \+ DRIVE/,'FILTER+DRIVE')}</div>`:''}<p>${hl(e.desc)}</p>${e.steps.length?`<ol>${e.steps.map(s=>`<li>${hl(s)}</li>`).join('')}</ol>`:''}<div class="ft"><button data-s="${i}" class="${n?.on?'on':''}" aria-pressed="${!!n?.on}">${n?.on?'노트에 담김':'노트에 담기'}</button><a href="${PDF+e.page}">매뉴얼 ${e.page}쪽</a></div>${n?.on?`<textarea id="memo-${REF.indexOf(e)}" data-m="${i}" aria-label="${esc(e.name)} 메모" placeholder="내 메모를 적어 두세요">${esc(n.memo||'')}</textarea>`:''}</div></article>`}).join('');
+$('more').hidden=l.length<=lim;$('more').textContent=`더 보기 (${Math.max(0,l.length-lim)}개 남음)`};
+const ask=q=>{$('q').value=q;cat='전체';lim=8;show()};
+$('tryq').innerHTML='<span>이런 걸 찾아보세요</span>'+['찹','SHIFT 14','이펙트 저장','하이햇 롤','사이드체인','스킵백','딱 소리','백업'].map(t=>`<button data-q="${t}">${t}</button>`).join('');
+$('tryq').onclick=e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)};$('lcd').addEventListener('click',e=>{const a=e.target.closest('[data-q]');if(a)ask(a.dataset.q)});
+$('q').oninput=()=>{lim=8;show()};$('qx').onclick=()=>{ask('');$('q').focus()};$('more').onclick=()=>{lim+=16;show()};
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const x=$('cats').scrollLeft;cat=b.dataset.c;lim=8;show();$('cats').scrollLeft=x;$('cats').querySelector('.on').focus({preventScroll:true})}};
+$('hits').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s,k=shown[i].id;notes[k]={memo:'',...notes[k],on:!notes[k]?.on};const x=$('cats').scrollLeft,ok=keep();show();$('cats').scrollLeft=x;if(!ok)$('qn').textContent='이 브라우저가 저장을 막고 있어 새로 고치면 노트가 사라집니다.';$('hits').querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})};
+$('hits').oninput=e=>{const m=e.target.dataset.m;if(m!=null){notes[shown[m].id].memo=e.target.value;keep()}};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('q').focus()}});
+const f0=hot?.data?.find;if(f0){$('q').value=f0.q||'';if(CATS.includes(f0.cat))cat=f0.cat}show();
+/* ---------- 찹 ---------- */
+const F=G[10][5],hits=r=>[...(F[r]||E)],amp=i=>Math.max(...[['K',1],['S',.9],['H',.3],['O',.4]].map(([r,w])=>{const c=hits(r)[i];return c==='-'?0:w*V[c]}));
+const cuts={4:[0,4,8,12],8:[0,2,4,6,8,10,12,14],16:[...Array(16).keys()],TRANSIENT:[0,2,4,6,10,12,13]},col=['#ff7a47','#2fd6c5','#ffc2a8','#9be9df'];let cm='8',busy=[];
+const chop=()=>{$('cm').innerHTML=['4','8','16','TRANSIENT'].map(m=>`<button data-m="${m}" class="${m===cm?'on':''}">${m==='TRANSIENT'?m:m+'조각'}</button>`).join('');const c=cuts[cm];$('slices').innerHTML=c.map((a,i)=>{const b=c[i+1]??16,w=b-a;let s='';for(let j=0;j<w*6;j++){const h=Math.max(3,68*amp(a+(j/6|0))*Math.exp(-(j%6)/3.2));s+=`<rect x="${j*4+.5}" y="${61-h/2}" width="3" height="${h}" fill="#17120f"/>`}return `<button data-s="${i}" style="flex:${w} 1 0;background:${col[i%4]}" aria-label="조각 ${i+1}"><small>${i+1}</small><svg viewBox="0 0 ${w*24} 100" preserveAspectRatio="none">${s}</svg></button>`}).join('')};
+const sl=(i,t)=>{const c=cuts[cm],b=c[i+1]??16;for(let k=c[i];k<b;k++)for(const r of'KSHO'){const v=hits(r)[k];if(v!=='-')fire(r,v,t+(k-c[i])*.15,.15)}busy.push(setTimeout(()=>{const e=$('slices').children[i];e?.classList.add('hit');setTimeout(()=>e?.classList.remove('hit'),(b-c[i])*150-20)},Math.max(0,(t-ac.currentTime)*1000)));return(b-c[i])*.15};
+$('cm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){busy.forEach(clearTimeout);busy=[];cm=b.dataset.m;chop()}};
+$('slices').onclick=e=>{const b=e.target.closest('[data-s]');if(b){audio();sl(+b.dataset.s,ac.currentTime+.01)}};
+let until=0;const run=o=>{audio();if(ac.currentTime<until)return;let t=ac.currentTime+.05;for(const i of o)t+=sl(i,t);until=t};
+$('cp').onclick=()=>run(cuts[cm].map((_,i)=>i));$('cs').onclick=()=>run(cuts[cm].map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]));chop();
+/* ---------- 팁 ---------- */
+$('fix').innerHTML=[['특정 패드에만 이펙트가 안 걸린다','패드가 DRY나 다른 버스로 가 있음','[BUS FX]로 원하는 버스를 고른 뒤, [REMAIN]을 누른 채 해당 패드를 칩니다.'],['찹한 조각 끝에서 "딱" 소리가 난다','파형 중간에서 잘림','마커 화면에서 [RESAMPLE]을 켜 파형이 0인 지점에 붙이거나, 엔벨로프 RELEASE를 조금 줍니다.'],['루프가 우글거리고 금속성으로 변한다','BPM SYNC가 잘못된 원래 템포로 늘이고 있음','샘플의 BPM 값을 실제 템포로 고치거나 [BPM SYNC]를 끕니다.'],['리샘플할수록 소리가 찌그러진다','이펙트와 컴프레서로 레벨이 쌓임','리샘플 전에 볼륨을 한 칸 낮춥니다. 일부러 찌그러뜨릴 때만 그대로 둡니다.'],['마음에 든 이펙트 설정이 사라졌다','노브 값은 자동 저장되지 않음','[SHIFT] + [MARK]를 3초 이상 눌러 BUS 1·2 값을 저장합니다.'],['공연 중 샘플을 실수로 지웠다','편집 버튼이 살아 있음','다음부터 라이브 모드를 켭니다. 지운 샘플은 백업에서만 되살릴 수 있습니다.'],['아끼는 뱅크를 덮어썼다','보호 설정을 안 함','뱅크 보호를 걸고 SD카드를 따로 백업합니다.']].map(a=>`<div><b>${a[0]}</b><span class="sub">${a[1]}</span><span>${K(a[2])}</span></div>`).join('');
+const CK=['샘플을 불러와 30초 안에 패드에 배정한다','GATE·LOOP·REVERSE를 화면을 보지 않고 켜고 끈다','마커 8개를 달고 패드에 뿌리기까지 2분 안에 끝낸다','크로매틱 모드로 4음짜리 멜로디를 친다','TR-REC로 4마디 드럼을 3분 안에 찍는다','실시간 녹음에서 실수를 되돌린다','패드별로 BUS 1·2·DRY를 나눠 보낸다','이펙트를 누르는 동안만 걸어 드랍을 만든다','패턴 전체를 리샘플해 샘플 하나로 만든다','작업 후 SD카드 백업을 빼먹지 않는다'];
+let ck=[];try{ck=JSON.parse(localStorage.getItem('sp404-check'))||[]}catch{}
+$('chk').innerHTML=CK.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${ck.includes(i)?'checked':''}>${c}</label>`).join('');
+const cnt=()=>{const a=CK.map((_,i)=>i).filter(i=>$('c'+i).checked);$('mt').style.width=a.length*10+'%';$('mc').textContent=`10개 중 ${a.length}개 완료`;return a};cnt();
+$('chk').onchange=()=>{const a=cnt();try{localStorage.setItem('sp404-check',JSON.stringify(a))}catch{}};
+const u='https://static.roland.com/manuals/sp-404mk2_reference_';
+$('src').innerHTML=[['Reference Manual v5.50 (PDF)','https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf'],['Sampling',u+'v550/en-US/7905601178471051.html'],['Marking samples (MARK)',u+'v550/en-US/7911540378477195.html'],['CHOP',u+'v550/en-US/7912513178477963.html'],['CHROMATIC',u+'v550/en-US/7893338778457227.html'],['Real-time pattern recording',u+'v550/en-US/7920321178487947.html'],['TR-REC',u+'v500/en-US/7921805978489483.html'],['RESAMPLE',u+'v500/en-US/7907213978473355.html'],['PATTERN CHAIN (v4)',u+'v4/en-US/7925133978493323.html'],['EFX MOTION REC (v3)',u+'v300/eng/83756630.html'],['SHIFT 단축키',u+'v550/en-US/8003597978584715.html'],['단축키 목록','https://static.roland.com/manuals/sp-404mk2_reference/eng/17805509.html'],['DJFX LOOPER 사용법','https://articles.roland.com/sp-404-djfx-looper-and-how-to-use-it/'],['샘플별 이펙트 설정','https://support.roland.com/hc/en-us/articles/4408190346139-SP-404MK2-Can-I-set-the-effects-to-use-for-individual-samples'],['동시에 쓸 수 있는 이펙트 수','https://support.roland.com/hc/en-us/articles/4408190267675-SP-404MK2-How-many-effects-can-I-use-at-the-same-time']].map(a=>`<li><a href="${a[1]}">Roland: ${a[0]}</a></li>`).join('');
+}
+</script></body></html>

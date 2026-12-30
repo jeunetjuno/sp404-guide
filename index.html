@@ -83,6 +83,12 @@ mark{background:#ffd0bb;color:#17120f;border-radius:3px}.more{min-height:48px;bo
 .r button.X{background:#ff5f24!important}.r button.x{background:#ffa27e!important}.r button.o{background:#8d5f50!important}.r button.r2{background:repeating-linear-gradient(90deg,#ffa27e 0 38%,#3b3941 38% 50%)!important}
 .r .now{box-shadow:0 0 0 2px #fff}.r span{text-align:center;font-size:13px;color:#c2bcc3}
 .leg{font-size:14px;color:#c2bcc3}.pads.tr .pad{min-height:54px;font-size:16px}.pads.tr .X,.pads.tr .x,.pads.tr .o,.pads.tr .r2{background:#ff5f24;color:#17120f}.pads.tr .now{outline:2px solid #fff}
+/* effects */
+.fxg,.fxn{display:flex;flex-wrap:wrap;gap:8px}.fxg button{min-height:44px;border:0;border-bottom:3px solid transparent;background:none;padding:6px 4px;margin-inline-end:12px;color:var(--sub)}.fxg button.on{border-color:var(--hot);color:var(--ink);font-weight:700}
+.fxn button{min-height:44px;border:0;border-radius:8px;background:var(--bg);padding:8px 14px}.fxn button.on{background:var(--hot);color:#17120f;font-weight:700}
+.fxd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 48px;align-items:start}.fxd h3{font-size:30px}.fxd h4{margin:0 0 4px}.fxd .lead{font-size:18px}.fxd>div{display:grid;gap:18px}
+.fxd table{border-collapse:collapse;width:100%;font-size:15px}.fxd caption{text-align:start;font-weight:700;padding-bottom:6px}.fxd td,.fxd th{border-top:1px solid var(--line);padding:10px 0;text-align:start;vertical-align:top;font-weight:400}.fxd th{width:118px;padding-inline-end:12px}.fxd th b{display:block;overflow-wrap:anywhere}.fxd th span{font-size:13px;color:var(--sub)}
+.fxd .warn{border-inline-start:4px solid var(--hot);padding-inline-start:14px}.lk{border:0;background:none;color:var(--link);text-decoration:underline;padding:4px 0;min-height:44px;justify-self:start}
 /* tips */
 .fxl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}.fxl p{font-size:15px}
 .fix{display:grid}.fix div{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,6fr);gap:6px 24px}.fix b{line-height:1.45}
@@ -90,7 +96,7 @@ mark{background:#ffd0bb;color:#17120f;border-radius:3px}.more{min-height:48px;bo
 .chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.chk label{display:flex;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);cursor:pointer;padding:6px 0}.chk input{width:22px;height:22px;flex:none;accent-color:#ff5f24}
 .meter{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--hot);width:0}
 footer{background:var(--hot);color:#17120f;font-size:15px}footer a{color:inherit}footer ul{columns:2;column-gap:40px}
-@media(max-width:860px){.hits{grid-template-columns:minmax(0,1fr)}.hero .in,.info,.work{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.pads.tr{max-width:340px}}
+@media(max-width:860px){.fxd{grid-template-columns:minmax(0,1fr)}.hits{grid-template-columns:minmax(0,1fr)}.hero .in,.info,.work{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.pads.tr{max-width:340px}}
 @media(max-width:640px){.two,.keys,.chk{grid-template-columns:minmax(0,1fr)}.road,.fxl{grid-template-columns:repeat(2,minmax(0,1fr))}.road a{border-radius:0!important}.fix div{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr);gap:4px}.flow>i{transform:rotate(90deg);justify-self:center}.back{margin:0;border:3px solid var(--link);border-radius:12px}.day{flex-direction:column}.day div{width:auto!important}.r{grid-template-columns:50px repeat(16,minmax(0,1fr));gap:2px}.r .nm{font-size:13px;padding:0}.r span:nth-child(even){font-size:0}.rowb{grid-template-columns:repeat(3,minmax(0,1fr))}.face{grid-template-columns:repeat(2,minmax(0,1fr))}.lcd{grid-column:1/-1;order:-1}.pads .pad{letter-spacing:-.05em}footer ul{columns:1}.slices small{font-size:13px;left:1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -105,7 +111,7 @@ footer{background:var(--hot);color:#17120f;font-size:15px}footer a{color:inherit
 <div class="rowb" id="btns"></div><div class="pads" id="pads"></div></div>
 </div></header>
 
-<nav aria-label="목차"><div><a href="#search">기능 검색</a><a href="#basics">기초 기능</a><a href="#course">4주 커리큘럼</a><a href="#patterns">장르별 드럼 패턴</a><a href="#tips">팁과 문제 해결</a><a href="#check">체크리스트</a></div></nav>
+<nav aria-label="목차"><div><a href="#search">기능 검색</a><a href="#basics">기초 기능</a><a href="#course">4주 커리큘럼</a><a href="#patterns">장르별 드럼 패턴</a><a href="#effects">이펙트 사전</a><a href="#tips">팁과 문제 해결</a><a href="#check">체크리스트</a></div></nav>
 
 <main>
 <section class="band find" id="search"><div class="in">
@@ -128,7 +134,7 @@ footer{background:var(--hot);color:#17120f;font-size:15px}footer a{color:inherit
 <div><div class="flow"><div><b>패드</b>샘플 재생</div><i>→</i><div class="bus"><span><b>BUS 1</b> 이펙트</span><span><b>BUS 2</b> 이펙트</span><span><b>DRY</b> 이펙트 없음</span></div><i>→</i><div><b>BUS 3 → 4</b>전체에 거는 이펙트</div><i>→</i><div><b>출력</b>스피커·헤드폰</div></div>
 <div class="back" style="margin-top:12px"><b>리샘플</b>: 지금 들리는 소리를 이펙트째 새 패드에 녹음해 처음으로 돌려보냅니다</div></div>
 <h3>어느 화면에서든 쓰는 공통 키</h3><dl class="keys" id="k0"></dl>
-<h3>이펙트 버튼 여섯 개</h3><div class="fxl" id="fxl"></div>
+<h3>이펙트 버튼 여섯 개</h3><div class="fxl" id="fxl"></div><p><a href="#effects">이펙트 46종 설명 모두 보기</a></p>
 </div></section>
 
 <section class="band" id="course" style="background:var(--panel)"><div class="in">
@@ -175,6 +181,12 @@ footer{background:var(--hot);color:#17120f;font-size:15px}footer a{color:inherit
 <p class="leg">진한 주황은 세게, 연한 주황은 보통, 갈색은 아주 약하게(고스트 노트), 줄무늬는 한 칸을 둘로 쪼갠 연타입니다. TR-REC에서는 <kbd>CTRL 3</kbd>으로 칸별 세기를, SUBSTEP(<kbd>CTRL 1</kbd>)으로 연타를 정합니다. 여기의 스윙 50%는 기기의 SHUFFLE 0과 같고, 매뉴얼은 +10~16을 듣기 좋은 범위로 권합니다.</p>
 </div></section>
 
+<section class="band" id="effects" style="background:var(--panel)"><div class="in">
+<h2>이펙트 사전</h2>
+<p>멀티 이펙트 42종과 입력 전용 4종입니다. 어떤 소리가 나는지, 어디에 쓰는지, 노브마다 무엇이 바뀌는지 볼 수 있습니다. 파라미터 설명은 매뉴얼을 따랐고, 쓰임과 시작 설정은 처음 만져 볼 때를 위한 제안입니다.</p>
+<div class="fxg" id="fxg"></div><div class="fxn" id="fxn"></div><div class="fxd" id="fxd" aria-live="polite"></div>
+</div></section>
+
 <section class="band" id="tips"><div class="in">
 <h2>팁과 문제 해결</h2>
 <h3>초보가 자주 막히는 지점</h3><p>대부분 기능을 몰라서가 아니라 설정 하나를 놓쳐서 생깁니다.</p><div class="fix" id="fix"></div>
@@ -190,7 +202,7 @@ footer{background:var(--hot);color:#17120f;font-size:15px}footer a{color:inherit
 </main>
 <footer class="band"><div class="in"><h3>출처</h3><ul id="src"></ul><p>Roland와 무관한 개인 학습용 가이드입니다. 기능 설명은 Reference Manual v5.50을 요약한 것입니다. 시스템 버전이 낮으면 없는 기능이나 다른 단축키가 있을 수 있습니다.</p></div></footer>
 
-<script src="refs.js"></script>
+<script src="refs.js"></script><script src="fx.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),K=s=>s.replace(/\[(.+?)\]/g,'<kbd>$1</kbd>');
@@ -253,10 +265,10 @@ const G=[
 ['레게톤',95,50,'3-3-2로 꺾이는 뎀보우','킥은 네 박, 스네어는 4·7·12·15입니다. 스네어 두 종류를 번갈아 쓰면 더 그럴듯합니다.',{K:'X---X---X---X---',S:'---X--X----X--X-',H:'x-x-x-x-x-x-x-x-'}],
 ['펑크(Funk)',100,53,'16분 하이햇과 촘촘한 고스트','고스트 노트의 세기 차이가 전부입니다. SHIFT + 패드 2의 16단계 세기로 실시간 녹음해 보세요.',{K:'X-X---X---X--X--',S:'----X--o-o-oX--o',H:'xoxoxoxoxoxoxox-',O:'---------------x'}],
 ['아프로비츠',104,54,'클라베 위에 얹는 가벼운 킥','림이 1·4·7·11·13번에서 3-2 클라베를 연주합니다. 셰이커 역할의 하이햇은 약하게 깔아 두세요.',{K:'X-----x-X-----x-',H:'o-xoo-xoo-xoo-xo',R:'X--X--X---X-X---',S:'------------o---'}]];
-const hot=window.claude?.hot,d0=hot?.data?.seq;let cat='전체',lim=8;let g=0,pat={},off={},row='K',bpm=90,sw=50,on=false,step=0,next=0,timer,vis=[];
+const hot=window.claude?.hot,d0=hot?.data?.seq;let cat='전체',lim=8,fxs='303 VinylSim';let g=0,pat={},off={},row='K',bpm=90,sw=50,on=false,step=0,next=0,timer,vis=[];
 const load=i=>{g=i;pat=Object.fromEntries(R.map(([r])=>[r,[...(G[i][5][r]||E)]]));off=G[i][6]||{};bpm=G[i][1];sw=G[i][2]};
 load(0);if(d0?.pat){load(d0.g);pat=d0.pat;bpm=d0.bpm;sw=d0.sw}
-try{hot?.snapshot(()=>({seq:{g,pat,bpm,sw},find:{q:$('q').value,cat}}))}catch{}
+try{hot?.snapshot(()=>({seq:{g,pat,bpm,sw},find:{q:$('q').value,cat},fx:fxs}))}catch{}
 const cls=c=>c==='-'?'':c==='r'?'r2':c,vn={'-':'비어 있음',X:'세게',x:'보통',o:'약하게',r:'연타'};
 const draw=()=>{const q=G[g];$('gen').innerHTML=G.map((a,i)=>`<button data-g="${i}" class="${i===g?'on':''}" aria-pressed="${i===g}">${a[0]}</button>`).join('');$('gn').textContent=q[0];$('gd').textContent=q[3]+', '+q[1]+' BPM 안팎';$('gt').textContent=q[4];$('bpm').value=bpm;$('sw').value=sw;$('bo').textContent=bpm;$('so').textContent=sw+'%';cells()};
 const cells=()=>{$('grid').innerHTML=R.map(([r,n])=>`<div class="r"><button class="nm ${r===row?'on':''}" data-n="${r}">${n}</button>${pat[r].map((c,i)=>`<button data-r="${r}" data-i="${i}" class="${cls(c)}" aria-label="${n} ${i+1}번 ${vn[c]}"></button>`).join('')}</div>`).join('')+`<div class="r"><span></span>${pat.K.map((_,i)=>`<span>${i+1}</span>`).join('')}</div>`;
@@ -275,7 +287,9 @@ $('reset').onclick=()=>{load(g);draw()};$('clear').onclick=()=>{R.forEach(([r])=
 /* ---------- 검색 ---------- */
 const REF=window.REF||[],PDF='https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf#page=';
 const nz2=s=>s.toLowerCase().replace(/[\s\[\]+\-·.,!?'"~/()→]/g,''),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const IX=REF.map(e=>({e,f:[[e.name,12],[e.en,9],[e.tags,7],[e.keys,6],[e.desc,3],[e.steps.join(' '),1]].map(([s,w])=>[nz2(s),w]),pads:[...e.keys.matchAll(/\[패드 (\d+)\]/g)].map(m=>m[1]),combo:e.keys.includes('+')}));
+const FXD=window.FXD||[],FXA=FXD.flatMap(g=>g.l),fxOf=e=>e.cat==='이펙트 종류'?FXA.find(x=>x.name===e.name.replace(/ \(.*/,'')):null;
+REF.forEach(e=>{const x=fxOf(e);if(x)e.more=[x.feel,x.use,...[...x.main,...x.sub].map(p=>p[0])].join(' ')});
+const IX=REF.map(e=>({e,f:[[e.name,12],[e.en,9],[e.tags,7],[e.keys,6],[e.desc,3],[e.steps.join(' '),1],[e.more||'',2]].map(([s,w])=>[nz2(s),w]),pads:[...e.keys.matchAll(/\[패드 (\d+)\]/g)].map(m=>m[1]),combo:e.keys.includes('+')}));
 const AL={쉬프트:'shift',시프트:'shift',홀드:'hold',게이트:'gate',리메인:'remain',마크:'mark',엑시트:'exit',밸류:'value',카피:'copy',딜리트:'del',삭제:'지우',없애:'지우',볼륨:'음량',효과:'이펙트',저장:'저장',불러오:'가져오',임포트:'import',익스포트:'export',트리거:'trigger'};
 const SW=/^(방법|법|하는법|하는방법|어떻게|뭐야|뭐|뭔가요|무엇|기능|단축키|버튼|해줘|알려줘|싶어|싶은데|안|안돼|안돼요|안되|안됨|왜|좀|하고|the|how|to|button|pad|패드)$/;
 const parse=q=>{q=q.toLowerCase();const pads=[];q=q.replace(/(패드|pad|shift|쉬프트|시프트)\s*\+?\s*(?:패드|pad)?\s*(\d{1,2})(?!\d)/g,(_,a,n)=>{pads.push(String(+n));return /패드|pad/.test(a)?' ':' shift '});
@@ -298,17 +312,50 @@ const show=()=>{const q=$('q').value.trim(),f=find(q);let l=f.r;if(cat==='내 �
 $('cats').innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}" aria-pressed="${c===cat}">${c}${c==='내 노트'?' '+Object.values(notes).filter(n=>n.on).length:''}</button>`).join('');
 $('qn').textContent=!REF.length?'검색 자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.':!l.length?(cat==='내 노트'&&f.all?'아직 담은 항목이 없습니다. 검색 결과에서 노트에 담기를 눌러 보세요.':`찾은 항목이 없습니다.${cat!=='전체'?' 분류를 전체로 바꾸거나':''} 더 짧은 낱말로 검색해 보세요.`):f.near?`모든 낱말이 맞는 항목은 없어 비슷한 ${l.length}개를 보여 드립니다`:f.all?`${cat==='전체'?'전체':cat} ${l.length}개`:`${l.length}개를 찾았습니다`;
 const ws=f.all?[]:parse(q).t.flat().filter(w=>w.length>1||/[가-힣]/.test(w)).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*?^$(){}|\\]/g,'\\$&')),re=ws.length?new RegExp('('+ws.join('|')+')','gi'):0,hl=s=>K(re?esc(s).replace(/&#\d+;|[^&]+/g,m=>m[0]==='&'?m:m.replace(re,'<mark>$1</mark>')):esc(s));
-$('hits').innerHTML=l.slice(0,lim).map((e,i)=>{const n=notes[e.id];return `<article class="hit1">${mini(e.keys)}<div><h3>${hl(e.name)}</h3><div class="en">${hl(e.en)}, ${e.cat}</div>${e.keys?`<div class="ky">${K(esc(e.keys)).replace(/\+/g,m=>' + ').replace(/FILTER \+ DRIVE/,'FILTER+DRIVE')}</div>`:''}<p>${hl(e.desc)}</p>${e.steps.length?`<ol>${e.steps.map(s=>`<li>${hl(s)}</li>`).join('')}</ol>`:''}<div class="ft"><button data-s="${i}" class="${n?.on?'on':''}" aria-pressed="${!!n?.on}">${n?.on?'노트에 담김':'노트에 담기'}</button><a href="${PDF+e.page}">매뉴얼 ${e.page}쪽</a></div>${n?.on?`<textarea id="memo-${REF.indexOf(e)}" data-m="${i}" aria-label="${esc(e.name)} 메모" placeholder="내 메모를 적어 두세요">${esc(n.memo||'')}</textarea>`:''}</div></article>`}).join('');
+$('hits').innerHTML=l.slice(0,lim).map((e,i)=>{const n=notes[e.id];return `<article class="hit1">${mini(e.keys)}<div><h3>${hl(e.name)}</h3><div class="en">${hl(e.en)}, ${e.cat}</div>${e.keys?`<div class="ky">${K(esc(e.keys)).replace(/\+/g,m=>' + ').replace(/FILTER \+ DRIVE/,'FILTER+DRIVE')}</div>`:''}<p>${hl(e.desc)}</p>${e.steps.length?`<ol>${e.steps.map(s=>`<li>${hl(s)}</li>`).join('')}</ol>`:''}<div class="ft"><button data-s="${i}" class="${n?.on?'on':''}" aria-pressed="${!!n?.on}">${n?.on?'노트에 담김':'노트에 담기'}</button><a href="${PDF+e.page}">매뉴얼 ${e.page}쪽</a>${fxOf(e)?`<a href="#effects" data-fx="${fxOf(e).name}">노브별 설명 보기</a>`:''}</div>${n?.on?`<textarea id="memo-${REF.indexOf(e)}" data-m="${i}" aria-label="${esc(e.name)} 메모" placeholder="내 메모를 적어 두세요">${esc(n.memo||'')}</textarea>`:''}</div></article>`}).join('');
 $('more').hidden=l.length<=lim;$('more').textContent=`더 보기 (${Math.max(0,l.length-lim)}개 남음)`};
 const ask=q=>{$('q').value=q;cat='전체';lim=8;show()};
 $('tryq').innerHTML='<span>이런 걸 찾아보세요</span>'+['찹','SHIFT 14','이펙트 저장','하이햇 롤','사이드체인','스킵백','딱 소리','백업'].map(t=>`<button data-q="${t}">${t}</button>`).join('');
 $('tryq').onclick=e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)};$('lcd').addEventListener('click',e=>{const a=e.target.closest('[data-q]');if(a)ask(a.dataset.q)});
 $('q').oninput=()=>{lim=8;show()};$('qx').onclick=()=>{ask('');$('q').focus()};$('more').onclick=()=>{lim+=16;show()};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const x=$('cats').scrollLeft;cat=b.dataset.c;lim=8;show();$('cats').scrollLeft=x;$('cats').querySelector('.on').focus({preventScroll:true})}};
-$('hits').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s,k=shown[i].id;notes[k]={memo:'',...notes[k],on:!notes[k]?.on};const x=$('cats').scrollLeft,ok=keep();show();$('cats').scrollLeft=x;if(!ok)$('qn').textContent='이 브라우저가 저장을 막고 있어 새로 고치면 노트가 사라집니다.';$('hits').querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})};
+$('hits').onclick=e=>{const fl=e.target.closest('[data-fx]');if(fl)return pick(fl.dataset.fx);const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s,k=shown[i].id;notes[k]={memo:'',...notes[k],on:!notes[k]?.on};const x=$('cats').scrollLeft,ok=keep();show();$('cats').scrollLeft=x;if(!ok)$('qn').textContent='이 브라우저가 저장을 막고 있어 새로 고치면 노트가 사라집니다.';$('hits').querySelector(`[data-s="${i}"]`)?.focus({preventScroll:true})};
 $('hits').oninput=e=>{const m=e.target.dataset.m;if(m!=null){notes[shown[m].id].memo=e.target.value;keep()}};
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('q').focus()}});
 const f0=hot?.data?.find;if(f0){$('q').value=f0.q||'';if(CATS.includes(f0.cat))cat=f0.cat}show();
+/* ---------- 이펙트 사전 ---------- */
+const PIC=(()=>{const W=320,M=60,ln=(f,c,w=2.5)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${Array.from({length:161},(_,i)=>i*2+','+(M-f(i/160)).toFixed(1)).join(' ')}"/>`,G='#77737e',O='#ff6a33',S=Math.sin,P=Math.PI;
+const bar=(x,h,c,w=12,y=M)=>`<rect x="${x}" y="${y-h}" width="${w}" height="${h*2}" rx="2" fill="${c}"/>`,sq=(x,w,t,c,o=1)=>`<rect x="${x}" y="30" width="${w}" height="60" rx="4" fill="${c}" opacity="${o}"/><text x="${x+w/2}" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#17120f">${t}</text>`,tag=(a,b)=>`<text x="2" y="130" font-size="13" fill="#c2bcc3">${a}</text><text x="318" y="130" text-anchor="end" font-size="13" fill="#c2bcc3">${b}</text>`;
+const hit=(x,k)=>Math.exp(-((x%.25)*k))*42;
+return{noise:[()=>ln(x=>38*S(x*P*6),G)+ln(x=>30*S(x*P*6+.5*S(x*P*3))+5*S(x*911)+4*S(x*1777),O),'파형이 눌리고, 흔들리고, 잡음이 묻습니다.','시간','→'],
+crush:[()=>ln(x=>42*S(x*P*4),G)+ln(x=>Math.round(42*S(Math.floor(x*26)/26*P*4)/14)*14,O),'매끄러운 파형이 계단처럼 거칠어집니다.','시간','→'],
+lpf:[()=>ln(()=>20,G)+ln(x=>x<.5?20+22*Math.exp(-((x-.5)**2)*160):Math.max(-44,42-(x-.5)*330),O),'CUTOFF 너머가 깎이고, 그 부근이 RESONANCE만큼 솟습니다. 고음을 깎는 LPF의 예입니다.','저음','고음'],
+eq:[()=>ln(()=>0,G)+ln(x=>-34/(1+Math.exp((x-.3)*30))+14*Math.exp(-((x-.55)**2)*90)+24/(1+Math.exp((.78-x)*30)),O),'대역마다 따로 키우거나 줄입니다.','저음','고음'],
+reso:[()=>ln(x=>-22+8*S(x*40),G)+ln(x=>{let y=-40;for(let i=1;i<7;i++)y=Math.max(y,-40+(88-i*7)*Math.exp(-((x-i*.145)**2)*5e3));return y},O),'몇몇 음만 뾰족하게 솟아 음정이 생깁니다.','저음','고음'],
+echo:[()=>bar(10,44,G,16)+[0,1,2,3,4].map(i=>bar(66+i*52,34*.72**i,O,16)).join(''),'원래 소리 뒤에 점점 작아지는 메아리가 따라옵니다.','시간','→'],
+verb:[()=>Array.from({length:44},(_,i)=>bar(30+i*6.6,(40*Math.exp(-i/14))*(.6+.4*Math.abs(S(i*7))),O,4)).join('')+bar(10,44,G,16),'소리가 끝난 뒤에도 잔향이 남아 서서히 사라집니다.','시간','→'],
+wide:[()=>ln(x=>30*S(x*P*5),G)+ln(x=>30*S(x*P*5+.5+.4*S(x*P*2)),O)+ln(x=>30*S(x*P*5-.5-.4*S(x*P*2)),'#ffb08f'),'살짝 어긋난 복사본이 움직이며 겹칩니다.','시간','→'],
+lfo:[()=>ln(x=>38*S(x*P*32),G,1.5)+ln(x=>38*S(x*P*32)*(.55+.45*S(x*P*6)),O),'크기나 좌우 위치가 주기적으로 오르내립니다.','시간','→'],
+wob:[()=>ln(()=>0,G)+ln(x=>20*S(x*P*5)+12*S(x*P*11),O,4),'곧아야 할 음정이 구불거립니다. 세로가 음의 높이입니다.','시간','→'],
+dist:[()=>ln(x=>30*S(x*P*5),G)+ln(x=>Math.max(-34,Math.min(34,95*S(x*P*5))),O),'파형의 위아래가 눌려 납작해지고 새로운 배음이 생깁니다.','시간','→'],
+ring:[()=>ln(x=>36*S(x*P*4),G)+ln(x=>36*S(x*P*4)*S(x*P*31),O),'다른 주파수를 곱해 원래 없던 금속성 음이 생깁니다.','시간','→'],
+comp:[()=>[44,12,28,9,40,16,24,10].map((h,i)=>bar(8+i*39,h,G,14)+bar(23+i*39,20+h*.2,O,14)).join(''),'큰 소리는 낮추고 작은 소리는 올려 높이가 비슷해집니다.','시간','→'],
+loop:[()=>['1','2','2','2','2','3'].map((t,i)=>sq(4+i*53,48,t,i>0&&i<5?O:G)).join(''),'한 조각을 붙잡아 되풀이한 뒤 원래 흐름으로 돌아옵니다.','시간','→'],
+shuf:[()=>['1','3','3','2','6','5','4','8'].map((t,i)=>sq(2+i*40,36,t,t==i+1?G:O)).join(''),'조각의 순서와 방향, 길이가 바뀝니다.','시간','→'],
+chop:[()=>`<rect x="0" y="22" width="320" height="76" rx="4" fill="${G}" opacity=".45"/>`+[...'1011010110110100'].map((c,i)=>c==1?bar(i*20+2,34,O,15):'').join(''),'이어진 소리를 16칸으로 잘라 리듬을 냅니다.','시간','→'],
+stop:[()=>ln(x=>30*S(x*P*14),G,1.5)+ln(x=>30*(1-x*.6)*S(P*14*(x-x*x*.47)),O),'물결이 점점 넓어집니다. 느려지면서 음도 낮아집니다.','시간','→'],
+rev:[()=>ln(x=>x<.55?hit(x,9)*Math.abs(S(x*170)):0,G)+ln(x=>x<.55?0:Math.exp(-(1-x)*5)*46*S(x*x*230),O),'지나온 소리를 거꾸로 빠르게 되감습니다.','시간','→'],
+pitch:[()=>[0,1,2,3].map(i=>{const y=[70,58,64,52][i],x=6+i*79;return `<rect x="${x}" y="${y}" width="68" height="11" rx="5" fill="${G}"/><rect x="${x}" y="${y-28}" width="68" height="11" rx="5" fill="${O}"/><rect x="${x}" y="${y+26}" width="68" height="11" rx="5" fill="#ffb08f"/>`}).join(''),'원래 음 위아래로 옮긴 음이 더해집니다. 세로가 음의 높이입니다.','시간','→'],
+tag}})();
+const BN={12:'BUS 1·2',34:'BUS 3·4',i:'INPUT FX'},DK={'Filter+Drive':'FILTER+DRIVE',Resonator:'RESONATOR','Sync Delay':'DELAY',Isolator:'ISOLATOR','DJFX Looper':'DJFX LOOPER'};
+const pick=n=>{const g=FXD.find(g=>g.l.some(x=>x.name===n))||FXD[0];if(!g){$('fxd').textContent='이펙트 자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.';return}const x=g.l.find(x=>x.name===n)||g.l[0],p=PIC[x.pic],e=REF.find(e=>fxOf(e)===x);fxs=x.name;
+$('fxg').innerHTML=FXD.map((q,i)=>`<button data-g="${i}" class="${q===g?'on':''}" aria-pressed="${q===g}">${q.g}</button>`).join('');$('fxn').innerHTML=g.l.map(q=>`<button data-fx="${q.name}" class="${q===x?'on':''}" aria-pressed="${q===x}">${q.name}</button>`).join('');
+const how=DK[x.name]?`[${DK[x.name]}] 버튼을 누릅니다.`:x.bus[0]==='i'?'[REC] → [RECORD SETTING] → [VALUE]에서 고릅니다. 마이크나 기타처럼 외부에서 들어오는 소리에만 걸립니다.':'[MFX]를 누른 채 [VALUE]를 돌려 고릅니다.';
+const row=(a,t,k)=>a.length?`<table><caption>${t}</caption>${a.map((q,i)=>`<tr><th scope="row"><b>${q[0]}</b><span>${k}CTRL ${i+1}</span></th><td>${q[1]}</td></tr>`).join('')}</table>`:'';
+$('fxd').innerHTML=`<div><h3>${x.name}</h3><p class="lead">${x.feel}</p><div class="fig"><svg viewBox="0 0 320 134" role="img" aria-label="${p[1]}">${p[0]()}${PIC.tag(p[2],p[3])}</svg><span>${p[1]} 회색이 원래 소리, 주황이 이펙트를 건 소리입니다.</span></div><div><h4>어디에 쓰나</h4><p>${x.use}</p></div><div><h4>시작 설정</h4><p>${K(x.start)}</p></div>${x.warn?`<p class="warn">${x.warn}</p>`:''}</div><div>${row(x.main,'바로 돌리는 노브','')}${row(x.sub,'VALUE를 누른 채 돌리는 노브','VALUE + ')}<div><h4>고르는 방법</h4><p>${K(how)}</p></div><div><h4>걸 수 있는 곳</h4><p>${x.bus.map(b=>BN[b]).join(', ')}</p></div>${e?`<a class="lk" href="${PDF+e.page}">매뉴얼 ${e.page}쪽</a>`:''}</div>`};
+$('fxg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){pick(FXD[b.dataset.g].l[0].name);$('fxg').querySelector('.on').focus({preventScroll:true})}};
+$('fxn').onclick=e=>{const b=e.target.closest('[data-fx]');if(b){pick(b.dataset.fx);$('fxn').querySelector('.on').focus({preventScroll:true})}};
+pick(hot?.data?.fx||fxs);
 /* ---------- 찹 ---------- */
 const F=G[10][5],hits=r=>[...(F[r]||E)],amp=i=>Math.max(...[['K',1],['S',.9],['H',.3],['O',.4]].map(([r,w])=>{const c=hits(r)[i];return c==='-'?0:w*V[c]}));
 const cuts={4:[0,4,8,12],8:[0,2,4,6,8,10,12,14],16:[...Array(16).keys()],TRANSIENT:[0,2,4,6,10,12,13]},col=['#ff7a47','#2fd6c5','#ffc2a8','#9be9df'];let cm='8',busy=[];
